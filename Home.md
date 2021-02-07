@@ -26,7 +26,7 @@ Big thanks to the authors of [UniLua](https://github.com/xebecnan/UniLua).
 
 ## Quick Summary of the Mod
 
-- There are main callbacks: `play`, `update`, `late_update`, `fixed_update` and `on_gui`. Each has its own purpose. See [Unity Scripting API](https://docs.unity3d.com/Manual/ExecutionOrder.html) about them.
+- There are 5 main callbacks: `play`, `update`, `late_update`, `fixed_update` and `on_gui`. Each has its own purpose. See [Unity Scripting API](https://docs.unity3d.com/Manual/ExecutionOrder.html) about them.
   - `play` called on simulation start. Mostly useless, but can be used for adding chat listeners.
   - `update` called each frame update. Used to get [player input](#Input).
   - `late_update` called after frame update.
