@@ -68,8 +68,8 @@ local position = starting_block.position()
 It is also possible to get information about other players blocks and machines.
 ```lua
 for i = 0, players.count() do
-&nbsp;local other_player_mi = machine.get_machine_info(i)
-&nbsp;launch_rocket_at(other_player_mi.get_block_info(0).position())
+	local other_player_mi = machine.get_machine_info(i)
+	launch_rocket_at(other_player_mi.get_block_info(0).position())
 end
 ```
 * Raycasting may be done using [`physics`](#physics).
@@ -83,7 +83,7 @@ local raycast_hit = physics.raycast(raycast_start, raycast_direction)
 ```lua
 local colliders = physics.overlap_sphere(starting_block.position(), 5)
 for i in pairs(colliders) do
-&nbsp;print(colliders[i].is_block)
+	print(colliders[i].is_block)
 end
 ```
 
