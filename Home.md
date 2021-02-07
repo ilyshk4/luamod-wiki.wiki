@@ -51,6 +51,13 @@ some_key_emulator.stop()
 local rotor = machine.get_refs_control('rotor')
 rotor.set_slider('speed', 0.5)
 ```
+
+* Adjusting steering angles can be done by creating a new reference controller (or using existing) as shown above and setting desired angle.
+```lua
+local hinge = machine.get_refs_control(‘hinge’)
+hinge.set_steering(45)
+```
+
 ## Lua Tables
 
 There is no such thing in this Lua interpreter used in mod as object-oriented programming, but there are tables! Tables allows to store values or even functions, so they are used as objects. However, remember: there are no references, only new tables every time (reference support WIP).
