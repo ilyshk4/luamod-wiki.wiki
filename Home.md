@@ -43,7 +43,7 @@ some_key_emulator.click()
 
 - Slider values can be changed by creating a new [`reference controller`](#refs-controller). Reference controller controls all blocks with same reference key.
 
-1. Assign reference key to the block. In this case we are using wheels. So, don`t forget to enable automatic mode as we are changing wheels speed, not forcing them to spin. Let`s call them `rotor`.
+1. Assign reference key to the block. In this case we are using wheels. So, don't forget to enable automatic mode as we are changing wheels speed, not forcing them to spin. Let's call them `rotor`.
 
 ![Assign reference key to the block.](https://i.imgur.com/woPp6Tk.png)
 
