@@ -17,11 +17,11 @@ Big thanks to the authors of [UniLua](https://github.com/xebecnan/UniLua).
 
 ## What exactly does mod do?
 
-- When you load a machine or create a new one mod will automatically load it`s LuaRoot files if it has them. Otherwise, it will create a new LuaRoot inside this machine.
-- LuaRoot is a folder where all Lua files and directories are stored. You can access this folder by pressing &quot;Open LuaRoot Folder&quot; in mod menu.
-- When you run the simulation of your machine mod will run the script called &quot;main.lua&quot; and if everything started without critical errors then mod will save LuaRoot into machine.
-- When you save your machine, this saved data will also be included into a save file. You also can save LuaRoot manually by pressing &quot;Save LuaRoot manually&quot;.
-- Machine script contains all base unity calls. There are short descriptions for all of them inside the default script file.
+- When you load a machine or create a new one mod will automatically load it's LuaRoot files if it has any. Otherwise, it will create a new LuaRoot inside current machine.
+- LuaRoot is a directory where all Lua files and folders are stored. You can access this directoruy by pressing `Open LuaRoot Folder` in mod menu.
+- When you run the simulation mod will run the script `main.lua` and if everything started without critical errors mod will save LuaRoot into current machine.
+- When you save your machine, LuaRoot will also be included into a save file. You also can save LuaRoot manually by pressing `Save LuaRoot manually`.
+- Machine script contains all base unity callbacks. There are short descriptions for all of them inside the default script file or down below.
 
 ## Quick Summary of the Mod
 
@@ -31,22 +31,26 @@ Big thanks to the authors of [UniLua](https://github.com/xebecnan/UniLua).
   - `late_update` called after frame update.
   - `fixed_update` called fixed times per second. Used for physics and so. Put all your cool code here.
   - `on_gui` called only to draw [GUI](#graphical_user_interface) on screen.
-- You can emulate keys by creating a new [key emulator](#_Key_Emulator): ![](RackMultipart20210207-4-zhr3q_html_e51ae4b081db927f.gif)Starting and stopping emulation by: ![](RackMultipart20210207-4-zhr3q_html_65ffe7de0f0323fe.gif)Or just run it one time: ![](RackMultipart20210207-4-zhr3q_html_efdb4b9460eb1a30.gif)
-- You can change slider values by creating new [reference controller](#_Refs_Controller). Firstly, you need to assign reference keys to blocks in block mapper. Don&#39;t forget to enable automatic mode because you are just changing speed, not forcing wheel to spin. ![](RackMultipart20210207-4-zhr3q_html_a4b7cbab96267df.png)
- Create [reference controller](#_Refs_Controller): ![](RackMultipart20210207-4-zhr3q_html_c20de3b8201aa3f0.gif) Find how your slider is called, you can find its name by both enabling mod menu (Ctrl+L) and opening block mapper: ![](RackMultipart20210207-4-zhr3q_html_e3e06eb1787b70b6.png)Here we have &quot;Speed&quot; slider called &quot;speed&quot;. It is necessary because &quot;Power&quot; may be called &quot;strength&quot;.
- So begin changing slider values somewhere: ![](RackMultipart20210207-4-zhr3q_html_8110028fc74777b1.gif)
-- You can [set angle on steering wheels or hinges](#_Refs_Controller) like slider values: ![](RackMultipart20210207-4-zhr3q_html_5f70cbf12f2e1106.gif)
-- You can get block position by getting [block info](#_Block_Info) by reference key. [Block info](#_Block_Info) is given by [machine info](#_Machine_Info), not just by [machine](#_Machine) because you can get machine info of other players machines. ![](RackMultipart20210207-4-zhr3q_html_c1ecead845704d7a.gif)
+- Key emulation is provided by [key emulator](#key-emulator), it can be started, stopped or just clicked:
+```lua
+local some_key_emulator = machine.new_key_emulator('c')
+some_key_emulator.start()
+some_key_emulator.stop()
+```
+* Slider values can be changed by creating a new reference controller. Reference controller controls all blocks with same reference key.
+1. Assign reference key to the block. In this case we are using wheels. So, don`t forget to enable automatic mode as we are changing wheels speed, not forcing them to spin. Let`s call them `rotor`.
 
-Other player machine info:
- ![](RackMultipart20210207-4-zhr3q_html_f6845f50bad6ed74.gif)
+![Assign reference key to the block.](https://i.imgur.com/woPp6Tk.png)
 
-- You can [cast rays](#_Physics): ![](RackMultipart20210207-4-zhr3q_html_44140d3249e25047.gif)
-- You can get all [colliders](#_Collider) in specified radius: ![](RackMultipart20210207-4-zhr3q_html_681e02e83a04987c.gif)
-- Draw lines: ![](RackMultipart20210207-4-zhr3q_html_ef273ecd902d60f9.gif)
-- Handle chat messages: ![](RackMultipart20210207-4-zhr3q_html_ca3f6b06ed1d6c30.gif)Write your own colored messages: ![](RackMultipart20210207-4-zhr3q_html_9dea0b00e728944b.gif)
-- I`ll be happy to add suggested features!
+2. Find out mapper type key name of the slider you are changing. In our case it is called `speed`.
 
+![Find out mapper type key name of the slider you are changing.](https://i.imgur.com/8dZKDDo.png)
+
+3. Create a new reference controller and set the speed.
+```lua
+local rotor = machine.get_refs_control('rotor')
+rotor.set_slider('speed', 0.5)
+```
 ## Lua Tables
 
 There is no such thing in this Lua interpreter used in mod as object-oriented programming, but there are tables! Tables allows to store values or even functions, so they are used as objects. However, remember: there are no references, only new tables every time (reference support WIP).
