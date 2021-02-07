@@ -30,7 +30,7 @@ Big thanks to the authors of [UniLua](https://github.com/xebecnan/UniLua).
   - `update` called each frame update. Used to get [player input](#Input).
   - `late_update` called after frame update.
   - `fixed_update` called fixed times per second. Used for physics and so. Put all your cool code here.
-  - `on_gui` called only to draw [GUI](#Graphical_user_interface) on screen.
+  - `on_gui` called only to draw [GUI](#graphical_user_interface) on screen.
 - You can emulate keys by creating a new [key emulator](#_Key_Emulator): ![](RackMultipart20210207-4-zhr3q_html_e51ae4b081db927f.gif)Starting and stopping emulation by: ![](RackMultipart20210207-4-zhr3q_html_65ffe7de0f0323fe.gif)Or just run it one time: ![](RackMultipart20210207-4-zhr3q_html_efdb4b9460eb1a30.gif)
 - You can change slider values by creating new [reference controller](#_Refs_Controller). Firstly, you need to assign reference keys to blocks in block mapper. Don&#39;t forget to enable automatic mode because you are just changing speed, not forcing wheel to spin. ![](RackMultipart20210207-4-zhr3q_html_a4b7cbab96267df.png)
  Create [reference controller](#_Refs_Controller): ![](RackMultipart20210207-4-zhr3q_html_c20de3b8201aa3f0.gif) Find how your slider is called, you can find its name by both enabling mod menu (Ctrl+L) and opening block mapper: ![](RackMultipart20210207-4-zhr3q_html_e3e06eb1787b70b6.png)Here we have &quot;Speed&quot; slider called &quot;speed&quot;. It is necessary because &quot;Power&quot; may be called &quot;strength&quot;.
@@ -53,109 +53,113 @@ There is no such thing in this Lua interpreter used in mod as object-oriented pr
 
 ### Rectangle
 
+Created by [rectangle library](#rectangle-1) using `rect.new()`
+
 | **field**  | **type** |
 | ---------- | -------- |
-| **x**      | int      |
-| **y**      | int      |
-| **width**  | int      |
-| **height** | int      |
+| **x**      | `int`     |
+| **y**      | `int`     |
+| **width**  | `int`     |
+| **height** | `int`     |
 
 ### Vector
 
+Created by [vector library](#vector-1) using `vector.new()`
+
 | **field** | **type** |
 | --------- | -------- |
-| **x**     | number   |
-| **y**     | number   |
-| **z**     | number   |
-| **w**     | number   |
+| **x**     | `number`   |
+| **y**     | `number`   |
+| **z**     | `number`   |
+| **w**     | `number`   |
 
 ### Key Emulator
 
 | **field**  | **type**                            |
 | ---------- | ----------------------------------- |
-| **start**  | function (no args; void)            |
-| **stop**   | function (no args; void)            |
-| **click**  | function (no args; void)            |
-| **active** | function (no args; returns boolean) |
+| **start**  | _function_ (no args; `void`)            |
+| **stop**   | _function_ (no args; `void`)            |
+| **click**  | _function_ (no args; `void`)            |
+| **active** | _function_ (no args; returns `boolean`) |
 
 ### Refs Controller
 
 | **field**         | **type**                                                |
 | ----------------- | ------------------------------------------------------- |
-| **set\_slider**   | function (args: string mapper\_key, number value; void) |
-| **set\_steering** | function (args: number angle; void)                     |
+| **set\_slider**   | _function_ (args: `string` mapper\_key, `number` value; `void`) |
+| **set\_steering** | _function_ (args: `number` angle; `void`)                     |
 
 ### Block Info
 
 | **field**             | **type**                                                                                                    |
 | --------------------- | ----------------------------------------------------------------------------------------------------------- |
-| **position**          | function (no args; returns table ([vector](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Vector))) |
-| **forward**           | function (no args; returns table ([vector](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Vector))) |
-| **right**             | function (no args; returns table ([vector](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Vector))) |
-| **up**                | function (no args; returns table ([vector](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Vector))) |
-| **rotation**          | function (no args; returns table ([vector](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Vector))) |
-| **being\_vacuumed**   | function (no args; returns boolean)                                                                         |
-| **id**                | function (no args; returns int)                                                                             |
-| **build\_index**      | function (no args; returns int)                                                                             |
-| **health**            | function (no args; returns number)                                                                          |
-| **burning**           | function (no args; returns boolean)                                                                         |
-| **flipped**           | function (no args; returns boolean)                                                                         |
-| **frozen**            | function (no args; returns boolean)                                                                         |
-| **in\_wind**          | function (no args; returns boolean)                                                                         |
-| **destroyed**         | function (no args; returns boolean)                                                                         |
-| **zero\_g**           | function (no args; returns boolean)                                                                         |
-| **original\_mass**    | function (no args; returns number)                                                                          |
-| **scale**             | function (no args; returns table ([vector](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Vector))) |
-| **velocity**          | function (no args; returns table ([vector](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Vector))) |
-| **angular\_velocity** | function (no args; returns table ([vector](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Vector))) |
+| **position**          | _function_ (no args; returns [`vector`](#vector)) |
+| **forward**           | _function_ (no args; returns [`vector`](#vector)) |
+| **right**             | _function_ (no args; returns [`vector`](#vector)) |
+| **up**                | _function_ (no args; returns [`vector`](#vector)) |
+| **rotation**          | _function_ (no args; returns [`vector`](#vector)) |
+| **being\_vacuumed**   | _function_ (no args; returns `boolean`)                                                                         |
+| **id**                | _function_ (no args; returns `int`)                                                                              |
+| **build\_index**      | _function_ (no args; returns `int`)                                                                              |
+| **health**            | _function_ (no args; returns `number`)                                                                          |
+| **burning**           | _function_ (no args; returns `boolean`)                                                                         |
+| **flipped**           | _function_ (no args; returns `boolean`)                                                                         |
+| **frozen**            | _function_ (no args; returns `boolean`)                                                                         |
+| **in\_wind**          | _function_ (no args; returns `boolean`)                                                                         |
+| **destroyed**         | _function_ (no args; returns `boolean`)                                                                         |
+| **zero\_g**           | _function_ (no args; returns `boolean`)                                                                         |
+| **original\_mass**    | _function_ (no args; returns `number`)                                                                          |
+| **scale**             | _function_ (no args; returns [`vector`](#vector)) |
+| **velocity**          | _function_ (no args; returns [`vector`](#vector)) |
+| **angular\_velocity** | _function_ (no args; returns [`vector`](#vector)) |
 
 ### Machine Info
 
 | **field**                                                       | **type**                                                                                                                                                         |
 | --------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **get\_block\_info (local machine only)**                       | function (args: string ref\_key, int index\_of\_all (optional); returns table ([block info](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Block_Info))) |
-| **get\_block\_info (both local and another player\`s machine)** | function (args: int build\_index (optional); returns table ([block info](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Block_Info)))                    |
-| **block\_count**                                                | function (no args; returns int)                                                                                                                                  |
-| **cluster\_count**                                              | function (no args; returns int)                                                                                                                                  |
-| **center**                                                      | function (no args; returns table ([vector](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Vector)))                                                      |
-| **mass**                                                        | function (no args; returns number)                                                                                                                               |
-| **middle**                                                      | function (no args; returns table ([vector](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Vector)))                                                      |
-| **name**                                                        | function (no args; returns string)                                                                                                                               |
-| **player\_id**                                                  | function (no args; returns int)                                                                                                                                  |
-| **position**                                                    | function (no args; returns table ([vector](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Vector)))                                                      |
-| **rotation**                                                    | function (no args; returns table ([vector](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Vector)))                                                      |
-| **velocity**                                                    | function (no args; returns table ([vector](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Vector)))                                                      |
-| **angular\_velocity**                                           | function (no args; returns table ([vector](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Vector)))                                                      |
-| **size**                                                        | function (no args; returns table ([vector](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Vector)))                                                      |
-| **unbreakable**                                                 | function (no args; returns boolean)                                                                                                                              |
-| **infinite\_ammo**                                              | function (no args; returns boolean)                                                                                                                              |
-| **is\_dragging\_blocks**                                        | function (no args; returns boolean)                                                                                                                              |
-| **team**                                                        | function (no args; returns int)                                                                                                                                  |
+| **get\_block\_info** _(local machine only)_                       | _function_ (args: `string` ref\_key, `int` index\_of\_all _(optional)_; returns [`block info`](#block-info)) |
+| **get\_block\_info** _(both local and another player\`s machine)_ | _function_ (args: `int` build\_index _(optional)_; returns [`block info`](#block-info))                    |
+| **block\_count**                                                | _function_ (no args; returns `int`)                                                                                                                                   |
+| **cluster\_count**                                              | _function_ (no args; returns `int`)                                                                                                                                   |
+| **center**                                                      | _function_ (no args; returns [`vector`](#vector))                                                      |
+| **mass**                                                        | _function_ (no args; returns `number`)                                                                                                                               |
+| **middle**                                                      | _function_ (no args; returns [`vector`](#vector))                                                      |
+| **name**                                                        | _function_ (no args; returns `string`)                                                                                                                               |
+| **player\_id**                                                  | _function_ (no args; returns `int`)                                                                                                                                   |
+| **position**                                                    | _function_ (no args; returns [`vector`](#vector))                                                      |
+| **rotation**                                                    | _function_ (no args; returns [`vector`](#vector))                                                      |
+| **velocity**                                                    | _function_ (no args; returns [`vector`](#vector))                                                      |
+| **angular\_velocity**                                           | _function_ (no args; returns [`vector`](#vector))                                                      |
+| **size**                                                        | _function_ (no args; returns [`vector`](#vector))                                                      |
+| **unbreakable**                                                 | _function_ (no args; returns `boolean`)                                                                                                                              |
+| **infinite\_ammo**                                              | _function_ (no args; returns `boolean`)                                                                                                                              |
+| **is\_dragging\_blocks**                                        | _function_ (no args; returns `boolean`)                                                                                                                              |
+| **team**                                                        | _function_ (no args; returns `int`)                                                                                                                                  |
 
 ### Raycast Hit
 
 | **field**            | **type**                                                                                                            |
 | -------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| **distance**         | number                                                                                                              |
-| **point**            | table ([vector](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Vector))                                     |
-| **normal**           | table ([vector](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Vector))                                     |
-| **is\_block**        | boolean                                                                                                             |
-| **get\_block\_info** | function (no args; returns table ([block info](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Block_Info))) |
+| **distance**         | `number`                                                                                                              |
+| **point**            | [`vector`](#vector)                                     |
+| **normal**           | [`vector`](#vector)                                     |
+| **is\_block**        | `boolean`                                                                                                             |
+| **get\_block\_info** | _function_ (no args; returns [`block info`](#block-info)) |
 
 ### Collider
 
 | **field**            | **type**                                                                                                            |
 | -------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| **is\_block**        | boolean                                                                                                             |
-| **get\_block\_info** | function (no args; returns table ([block info](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Block_Info))) |
+| **is\_block**        | `boolean`                                                                                                             |
+| **get\_block\_info** | _function_ (no args; returns [`block info`](#block-info)) |
 
 ### Line Renderer (WIP)
 
 | **field**       | **type**                                                                                                                                                                                    |
 | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **set\_points** | function (table ([vector](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Vector)) start, table ([vector](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Vector)) end; void) |
-| **set\_width**  | function (number start\_size, number end\_size; void)                                                                                                                                       |
-| **set\_color**  | function (table ([vector](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Vector)) color; void)                                                                                      |
+| **set\_points** | _function_ ([`vector`](#vector) start, [`vector`](#vector) end; `void`) |
+| **set\_width**  | _function_ (`number` start\_size, `number` end\_size; `void`)                                                                                                                                       |
+| **set\_color**  | _function_ ([`vector`](#vector) color; `void`)                                                                                      |
 
 ## Mod libraries
 
@@ -164,176 +168,165 @@ Functions from UnityEngine were renamed in order to follow Lua style and make co
 Warning! Every time when a function returns table it creates a **new** table, not returns a reference to a table, so don&#39;t get big tables such as machineinfo in update loop as these tables uses functions to get values, not stores values itself.
 
 ### Rectangle
-
-rect
+`rect`
 
 Used by GUI library.
 
 | **function** | **arguments**                                                                   | **return values**                                                                     |
 | ------------ | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| **new**      | int x (optional), int y (optional), int width (optional), int height (optional) | table ([rectangle](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Rectangle)) |
+| **new**      | `int` x _(optional)_, `int` y _(optional)_, `int` width _(optional)_, `int` height _(optional)_ | [`rectangle`](#rectangle) |
 
 ### Graphical user interface
+`gui`
 
-gui
-
-Mod GUI library is based on UnityEngine.GUI class except for some functions where arguments were changed. See Unity Scripting API about GUI in [Useful Links.](#_USEful_links)
+Mod GUI library is based on UnityEngine.GUI class except for some functions where arguments were changed. See Unity Scripting API about GUI in [Useful Links.](#useful-links)
 
 | **function**                              | **arguments**                                                                                                                                                                                                                                                                                      | **return values**                                                                     |
 | ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| **label**                                 | table ([rectangle](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Rectangle)) position, string text                                                                                                                                                                                        |                                                                                       |
-| **button**                                | table ([rectangle](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Rectangle)) position, string text                                                                                                                                                                                        | boolean                                                                               |
-| **begin\_group**                          | table ([rectangle](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Rectangle)) position                                                                                                                                                                                                     |                                                                                       |
-| **begin\_scroll\_view**                   | table ([rectangle](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Rectangle)) position, table ([vector](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Vector)) scroll\_position, table ([rectangle](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Rectangle)) view\_rect |                                                                                       |
-| **box**                                   | table ([rectangle](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Rectangle)) position, string text                                                                                                                                                                                        |                                                                                       |
-| **bring\_window\_to\_front**              | int window\_id                                                                                                                                                                                                                                                                                     |                                                                                       |
-| **bring\_window\_to\_back**               | int window\_id                                                                                                                                                                                                                                                                                     |                                                                                       |
+| **label**                                 | [`rectangle`](#rectangle) position, `string` text                                                                                                                                                                                        |                                                                                       |
+| **button**                                | [`rectangle`](#rectangle) position, `string` text                                                                                                                                                                                        | `boolean`                                                                               |
+| **begin\_group**                          | [`rectangle`](#rectangle) position                                                                                                                                                                                                     |                                                                                       |
+| **begin\_scroll\_view**                   | [`rectangle`](#rectangle) position, [`vector`](#vector) scroll\_position, [`rectangle`](#rectangle) view\_rect |                                                                                       |
+| **box**                                   | [`rectangle`](#rectangle) position, `string` text                                                                                                                                                                                        |                                                                                       |
+| **bring\_window\_to\_front**              | `int` window\_id                                                                                                                                                                                                                                                                                     |                                                                                       |
+| **bring\_window\_to\_back**               | `int` window\_id                                                                                                                                                                                                                                                                                     |                                                                                       |
 | **drag\_window**                          |                                                                                                                                                                                                                                                                                                    |                                                                                       |
 | **end\_group**                            |                                                                                                                                                                                                                                                                                                    |                                                                                       |
 | **end\_scroll\_view**                     |                                                                                                                                                                                                                                                                                                    |                                                                                       |
-| **focus\_control**                        | string name                                                                                                                                                                                                                                                                                        |                                                                                       |
-| **focus\_window**                         | string name                                                                                                                                                                                                                                                                                        |                                                                                       |
-| **get\_name\_of\_focused\_control**       |                                                                                                                                                                                                                                                                                                    | string                                                                                |
-| **horizontal\_scrollbar**                 | table ([rectangle](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Rectangle)) position, number value, number size, number left\_value, number right\_value                                                                                                                                 | number                                                                                |
-| **horizontal\_slider**                    | table ([rectangle](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Rectangle)) position, number value, number left\_value, number right\_value                                                                                                                                              | number                                                                                |
-| **modal\_window (arguments are changed)** | int id, table ([rectangle](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Rectangle)) client\_rect, string text, function (args: int window\_id; void)                                                                                                                                     | table ([rectangle](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Rectangle)) |
-| **password\_field**                       | table ([rectangle](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Rectangle)) position, string password, char mask                                                                                                                                                                         | string                                                                                |
-| **repeat\_button**                        | table ([rectangle](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Rectangle)) position, string text                                                                                                                                                                                        | boolean                                                                               |
-| **scroll\_to**                            | table ([rectangle](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Rectangle)) position                                                                                                                                                                                                     |                                                                                       |
-| **selection\_grid**                       | table ([rectangle](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Rectangle)) position, int selected, table (string array) texts, int x\_count                                                                                                                                             | integer                                                                               |
-| **set\_next\_control\_name**              | string name                                                                                                                                                                                                                                                                                        |                                                                                       |
-| **text\_area**                            | table ([rectangle](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Rectangle)) position, string text                                                                                                                                                                                        | string                                                                                |
-| **text\_field**                           | table ([rectangle](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Rectangle)) position, string text                                                                                                                                                                                        | string                                                                                |
+| **focus\_control**                        | `string` name                                                                                                                                                                                                                                                                                        |                                                                                       |
+| **focus\_window**                         | `string` name                                                                                                                                                                                                                                                                                        |                                                                                       |
+| **get\_name\_of\_focused\_control**       |                                                                                                                                                                                                                                                                                                    | `string`                                                                                |
+| **horizontal\_scrollbar**                 | [`rectangle`](#rectangle) position, `number` value, `number` size, `number` left\_value, `number` right\_value                                                                                                                                 | `number`                                                                                |
+| **horizontal\_slider**                    | [`rectangle`](#rectangle) position, `number` value, `number` left\_value, `number` right\_value                                                                                                                                              | `number`                                                                                |
+| **modal\_window (arguments are changed)** | `int` id, [`rectangle`](#rectangle) client\_rect, `string` text, _function_ (args: `int` window\_id; `void`)                                                                                                                                     | [`rectangle`](#rectangle) |
+| **password\_field**                       | [`rectangle`](#rectangle) position, `string` password, `char` mask                                                                                                                                                                         | `string`                                                                                |
+| **repeat\_button**                        | [`rectangle`](#rectangle) position, `string` text                                                                                                                                                                                        | `boolean`                                                                               |
+| **scroll\_to**                            | [`rectangle`](#rectangle) position                                                                                                                                                                                                     |                                                                                       |
+| **selection\_grid**                       | [`rectangle`](#rectangle) position, `int` selected, `string` array texts, `int` \x_count                                                                                                                                             | `int`                                                                               |
+| **set\_next\_control\_name**              | `string` name                                                                                                                                                                                                                                                                                        |                                                                                       |
+| **text\_area**                            | [`rectangle`](#rectangle) position, `string` text                                                                                                                                                                                        | `string`                                                                                |
+| **text\_field**                           | [`rectangle`](#rectangle) position, `string` text                                                                                                                                                                                        | `string`                                                                                |
 | **unfocus\_window**                       |                                                                                                                                                                                                                                                                                                    |                                                                                       |
-| **vertical\_scrollbar**                   | table ([rectangle](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Rectangle)) position, number value, number size, number top\_value, number buttom\_value                                                                                                                                 | number                                                                                |
-| **vertical\_slider**                      | table ([rectangle](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Rectangle)) position, number value, number top\_value, number buttom\_value                                                                                                                                              | number                                                                                |
-| **window (arguments are changed)**        | int window\_id, table ([rectangle](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Rectangle)) client\_rect, string title, function (args: int window\_id; void)                                                                                                                            | table ([rectangle](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Rectangle)) |
+| **vertical\_scrollbar**                   | [`rectangle`](#rectangle) position, `number` value, `number` size, `number` top\_value, `number` buttom\_value                                                                                                                                 | `number`                                                                                |
+| **vertical\_slider**                      | [`rectangle`](#rectangle) position, `number` value, `number` top\_value, `number` buttom\_value                                                                                                                                              | `number`                                                                                |
+| **window (arguments are changed)**        | `int` window\_id, [`rectangle`](#rectangle) client\_rect, `string` title, _function_ (args: `int` window\_id; `void`)                                                                                                                            | [`rectangle`](#rectangle) |
 
 ### Vector
+`vector`
 
-vector
-
-Basic Vector4 library based on UnityEngine.Vector4. See Unity Scripting API about Vector4 in [Useful Links](#_USEful_links).
+Basic Vector4 library based on UnityEngine.Vector4. See Unity Scripting API about Vector4 in [Useful Links](#useful-links).
 
 | **function**        | **arguments**                                                                                                                                                                                                | **return values**                                                                                                                                               |
 | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **new**             | int x (optional), int y (optional), int z (optional), int w (optional)                                                                                                                                       | table ([vector](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Vector))                                                                                 |
-| **distance**        | table ([vector](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Vector)) a, table ([vector](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Vector)) b                                         | number                                                                                                                                                          |
-| **dot**             | table ([vector](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Vector)) a, table ([vector](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Vector)) b                                         | number                                                                                                                                                          |
-| **lerp**            | table ([vector](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Vector)) a, table ([vector](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Vector)) b, number t                               | table ([vector](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Vector))                                                                                 |
-| **lerp\_unclamped** | table ([vector](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Vector)) a, table ([vector](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Vector)) b, number t                               | table ([vector](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Vector))                                                                                 |
-| **magnitude**       | table ([vector](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Vector)) a                                                                                                                            | number                                                                                                                                                          |
-| **max**             | table ([vector](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Vector)) lhs, table ([vector](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Vector)) rhs                                     | table ([vector](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Vector))                                                                                 |
-| **min**             | table ([vector](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Vector)) lhs, table ([vector](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Vector)) rhs                                     | table ([vector](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Vector))                                                                                 |
-| **move\_towards**   | table ([vector](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Vector)) current, table ([vector](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Vector)) target, number max\_distance\_delta | table ([vector](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Vector))                                                                                 |
-| **normalize**       | table ([vector](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Vector)) a                                                                                                                            | table ([vector](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Vector))                                                                                 |
-| **project**         | table ([vector](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Vector)) a, table ([vector](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Vector))  b                                        | table ([vector](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Vector)) table ([vector](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Vector)) |
-| **scale**           | table ([vector](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Vector)) a, table ([vector](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Vector))  b                                        | table ([vector](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Vector))                                                                                 |
-| **add**             | table ([vector](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Vector)) a, table ([vector](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Vector))  b                                        | table ([vector](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Vector))                                                                                 |
-| **subtract**        | table ([vector](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Vector)) a, table ([vector](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Vector))  b                                        | table ([vector](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Vector))                                                                                 |
-| **negative**        | table ([vector](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Vector)) a                                                                                                                            | table ([vector](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Vector))                                                                                 |
-| **multiply**        | table ([vector](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Vector)) a, number b                                                                                                                  | table ([vector](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Vector))                                                                                 |
-| **equals**          | table ([vector](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Vector)) a, table ([vector](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Vector))  b                                        | boolean                                                                                                                                                         |
-| **look\_rotation**  | table ([vector](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Vector)) a                                                                                                                            | table ([vector](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Vector))                                                                                 |
+| **new**             | `number`  _(optional)_, `number`  _(optional)_, `number`  _(optional)_, `number`  _(optional)_                                                                                                                                       | [`vector`](#vector)                                                                                 |
+| **distance**        | [`vector`](#vector) a, [`vector`](#vector) b                                         | `number`                                                                                                                                                          |
+| **dot**             | [`vector`](#vector) a, [`vector`](#vector) b                                         | `number`                                                                                                                                                          |
+| **lerp**            | [`vector`](#vector) a, [`vector`](#vector) b, `number` t                               | [`vector`](#vector)                                                                                 |
+| **lerp\_unclamped** | [`vector`](#vector) a, [`vector`](#vector) b, `number` t                               | [`vector`](#vector)                                                                                 |
+| **magnitude**       | [`vector`](#vector) a                                                                                                                            | `number`                                                                                                                                                          |
+| **max**             | [`vector`](#vector) lhs, [`vector`](#vector) rhs                                     | [`vector`](#vector)                                                                                 |
+| **min**             | [`vector`](#vector) lhs, [`vector`](#vector) rhs                                     | [`vector`](#vector)                                                                                 |
+| **move\_towards**   | [`vector`](#vector) current, [`vector`](#vector) target, `number` max\_distance\_delta | [`vector`](#vector)                                                                                 |
+| **normalize**       | [`vector`](#vector) a                                                                                                                            | [`vector`](#vector)                                                                                 |
+| **project**         | [`vector`](#vector) a, [`vector`](#vector)  b                                        | [`vector`](#vector) [`vector`](#vector) |
+| **scale**           | [`vector`](#vector) a, [`vector`](#vector)  b                                        | [`vector`](#vector)                                                                                 |
+| **add**             | [`vector`](#vector) a, [`vector`](#vector)  b                                        | [`vector`](#vector)                                                                                 |
+| **subtract**        | [`vector`](#vector) a, [`vector`](#vector)  b                                        | [`vector`](#vector)                                                                                 |
+| **negative**        | [`vector`](#vector) a                                                                                                                            | [`vector`](#vector)                                                                                 |
+| **multiply**        | [`vector`](#vector) a, `number` b                                                                                                                  | [`vector`](#vector)                                                                                 |
+| **equals**          | [`vector`](#vector) a, [`vector`](#vector)  b                                        | `boolean`                                                                                                                                                         |
+| **look\_rotation**  | [`vector`](#vector) a                                                                                                                            | [`vector`](#vector)                                                                                 |
 
 ### Machine
-
-machine
+`machine`
 
 Full control of local active machine.
 
 | **function**           | **arguments**    | **return values**                                                                                 |
 | ---------------------- | ---------------- | ------------------------------------------------------------------------------------------------- |
-| **new\_key\_emulator** | string key\_code | table ([key emulator](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Refs_Controller))    |
-| **get\_refs\_control** | string ref\_key  | table ([refs controller](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Refs_Controller)) |
-| **get\_machine\_info** |                  | table ([machine info](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Machine_Info))       |
-| **get\_machine\_info** | string nickname  | table ([machine info](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Machine_Info))       |
-| **get\_machine\_info** | int player\_id   | table ([machine info](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Machine_Info))       |
+| **new\_key\_emulator** | `string` key\_code | table ([`key emulator`]())    |
+| **get\_refs\_control** | `string` ref\_key  | table ([`refs controller`](#refs-controller)) |
+| **get\_machine\_info** |                  | table ([`machine info`](#machine-info))       |
+| **get\_machine\_info** | `string` nickname  | table ([`machine info`](#machine-info))       |
+| **get\_machine\_info** | `int` player\_id   | table ([`machine info`](#machine-info))       |
 
 ### Input
+`input`
 
-input
-
-Direct input from player. See Unity Scripting API about Input in [Useful Links](#_USEful_links).
+Direct input from player. See Unity Scripting API about Input in [Useful Links](#useful-links).
 
 | **function**                   | **arguments**     | **return values**                                                               |
 | ------------------------------ | ----------------- | ------------------------------------------------------------------------------- |
-| **mouse\_screen\_position**    |                   | table ([vector](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Vector)) |
-| **mouse\_raycast\_hit\_point** |                   | table ([vector](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Vector)) |
-| **get\_axis**                  | string axis       | number                                                                          |
-| **get\_axis\_raw**             | string axis       | number                                                                          |
-| **get\_key**                   | string key\_code  | boolean                                                                         |
-| **get\_key\_down**             | string key\_code  | boolean                                                                         |
-| **get\_mouse\_button**         | int mouse\_button | boolean                                                                         |
-| **get\_mouse\_button\_down**   | int mouse\_button | boolean                                                                         |
-| **get\_mouse\_button\_up**     | int mouse\_button | boolean                                                                         |
-| **any\_key**                   |                   | boolean                                                                         |
-| **any\_key\_down**             |                   | boolean                                                                         |
+| **mouse\_screen\_position**    |                   | [`vector`](#vector) |
+| **mouse\_raycast\_hit\_point** |                   | [`vector`](#vector) |
+| **get\_axis**                  | `string` axis       | `number`                                                                          |
+| **get\_axis\_raw**             | `string` axis       | `number`                                                                          |
+| **get\_key**                   | `string` key\_code  | `boolean`                                                                         |
+| **get\_key\_down**             | `string` key\_code  | `boolean`                                                                         |
+| **get\_mouse\_button**         | `int` mouse\_button | `boolean`                                                                         |
+| **get\_mmouse\_button\_down**   | `int` mouse\_button | `boolean`                                                                         |
+| **get\_mmouse\_button\_up**     | `int` mouse\_button | `boolean`                                                                         |
+| **any\_key**                   |                   | `boolean`                                                                         |
+| **any\_key\_down**             |                   | `boolean`                                                                         |
 
 ### Cursor
-
-cursor
+`cursor`
 
 | **function**   | **arguments** | **return values** |
 | -------------- | ------------- | ----------------- |
-| **set\_state** | boolean state |                   |
+| **set\_state** | `boolean` state |                   |
 
 ### Physics
+`physics`
 
-physics
-
-Physics helper functions. See Unity Scripting API about Physics in [Useful Links](#_USEful_links).
+Physics helper functions. See Unity Scripting API about Physics in [Useful Links](#useful-links).
 
 | **function**        | **arguments**                                                                                                                                                                     | **return values**                                                                         |
 | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| **raycast**         | table ([vector](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Vector)) origin, table ([vector](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Vector)) direction | table ([raycast hit](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Raycast_Hit)) |
-| **overlap\_sphere** | table ([vector](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Vector)) origin, number radius                                                                             | array ([collider](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Collider))       |
-| **gravity**         |                                                                                                                                                                                   | table ([vector](file:///D:/Lua%20Scripting%20Mod%20User%20Manual.docx#_Vector))           |
+| **raycast**         | [`vector`](#vector) origin, [`vector`](#vector) direction | [`raycast hit`](#raycast-hit) |
+| **overlap\_sphere** | [`vector`](#vector) origin, `number` radius                                                                             | [`collider`](#collider) array       |
+| **gravity**         |                                                                                                                                                                                   | [`vector`](#vector)           |
 
 ### Players
-
-players
+`players`
 
 Players info.
 
 | **function** | **arguments** | **return values** |
 | ------------ | ------------- | ----------------- |
-| **count**    |               | integer           |
+| **count**    |               | `int`           |
 
 ### Lines
-
-lines
+`lines`
 
 Drawing 3D lines (only for local client).
 
 | **function**            | **arguments** | **return values**                                                                                   |
 | ----------------------- | ------------- | --------------------------------------------------------------------------------------------------- |
-| **new\_line\_renderer** |               | table ([line renderer](#line-renderer-wip)) |
+| **new\_line\_renderer** |               | [`line renderer`](#line-renderer-wip) |
 
 ### Screen
-
-screen
+`screen`
 
 Screen info.
 
 | **function**   | **arguments** | **return values** |
 | -------------- | ------------- | ----------------- |
-| **width**      |               | number            |
-| **height**     |               | number            |
-| **fullscreen** |               | boolean           |
-| **dpi**        |               | number            |
+| **width**      |               | `number`            |
+| **height**     |               | `number`            |
+| **fullscreen** |               | `boolean`           |
+| **dpi**        |               | `number`            |
 
 ### Chat
-
-chat
+`chat`
 
 Handling chat messages.
 
 | **function**      | **arguments**                                     | **return values** |
 | ----------------- | ------------------------------------------------- | ----------------- |
-| **add\_listener** | function (args: string sender, string text; void) |                   |
-| **set\_visible**  | boolean state                                     |                   |
-| **write\_local**  | string text                                       |                   |
-| **write\_team**   | string text                                       |                   |
-| **write\_global** | string text                                       |                   |
+| **add\_listener** | _function_ (args: `string` sender, `string` text; `void`) |                   |
+| **set\_visible**  | `boolean` state                                     |                   |
+| **write\_local**  | `string` text                                       |                   |
+| **write\_team**   | `string` text                                       |                   |
+| **write\_global** | `string` text                                       |                   |
 | **clear**         |                                                   |                   |
