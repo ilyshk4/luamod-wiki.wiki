@@ -80,9 +80,10 @@ There is no such thing in this Lua interpreter used in mod as object-oriented pr
 
 ### Refs Controller
 
-| **set\_slider**   | **function (args: string mapper\_key, number value; void)** |
-| ----------------- | ----------------------------------------------------------- |
-| **set\_steering** | function (args: number angle; void)                         |
+| **field**         | **type**                                                |
+| ----------------- | ------------------------------------------------------- |
+| **set\_slider**   | function (args: string mapper\_key, number value; void) |
+| **set\_steering** | function (args: number angle; void)                     |
 
 ### Block Info
 
