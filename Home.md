@@ -117,7 +117,7 @@ There is no such thing in this Lua interpreter used in mod as object-oriented pr
 
 ### Rectangle
 
-Created by [rectangle library](#rectangle-1) using `rect.new()`
+Created by [rectangle library](#rectangle-1) using `rect.new(...)`
 
 | **field**  | **type** |
 | ---------- | -------- |
@@ -128,7 +128,7 @@ Created by [rectangle library](#rectangle-1) using `rect.new()`
 
 ### Vector
 
-Created by [vector library](#vector-1) using `vector.new()`
+Created by [vector library](#vector-1) using `vector.new(...)`
 
 | **field** | **type** |
 | --------- | -------- |
@@ -139,7 +139,7 @@ Created by [vector library](#vector-1) using `vector.new()`
 
 ### Key Emulator
 
-Created by [machine](#machine) library using `machine.new_key_emulator(string keycode)`lua
+Created by [machine](#machine) library using `machine.new_key_emulator(...)`.
 
 | **field**  | **type**                            |
 | ---------- | ----------------------------------- |
@@ -150,12 +150,16 @@ Created by [machine](#machine) library using `machine.new_key_emulator(string ke
 
 ### Refs Controller
 
+Created by [machine](#machine) library using `machine.new_refs_control(...)`.
+
 | **field**         | **type**                                                |
 | ----------------- | ------------------------------------------------------- |
 | **set\_slider**   | _function_ (args: `string` mapper\_key, `number` value; `void`) |
 | **set\_steering** | _function_ (args: `number` angle; `void`)                     |
 
 ### Block Info
+
+Created by [machine info](#machine-info) using `machine.get_block_info(...)`.
 
 | **field**             | **type**                                                                                                    |
 | --------------------- | ----------------------------------------------------------------------------------------------------------- |
@@ -181,6 +185,8 @@ Created by [machine](#machine) library using `machine.new_key_emulator(string ke
 
 ### Machine Info
 
+Created by [machine](#machine) using `machine.get_machine_info(...)`.
+
 | **field**                                                       | **type**                                                                                                                                                         |
 | --------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **get\_block\_info** _(local machine only)_                       | _function_ (args: `string` ref\_key, `int` index\_of\_all _(optional)_; returns [`block info`](#block-info)) |
@@ -204,6 +210,8 @@ Created by [machine](#machine) library using `machine.new_key_emulator(string ke
 
 ### Raycast Hit
 
+Created by [physics](#physics) using `physics.raycast(...)`.
+
 | **field**            | **type**                                                                                                            |
 | -------------------- | ------------------------------------------------------------------------------------------------------------------- |
 | **distance**         | `number`                                                                                                              |
@@ -214,12 +222,16 @@ Created by [machine](#machine) library using `machine.new_key_emulator(string ke
 
 ### Collider
 
+Created by [physics](#physics) using `physics.overlap_sphere(...)`.
+
 | **field**            | **type**                                                                                                            |
 | -------------------- | ------------------------------------------------------------------------------------------------------------------- |
 | **is\_block**        | `boolean`                                                                                                             |
 | **get\_block\_info** | _function_ (no args; returns [`block info`](#block-info)) |
 
 ### Line Renderer (WIP)
+
+Created by [lines](#lines) library using `lines.new_line_renderer()`.
 
 | **field**       | **type**                                                                                                                                                                                    |
 | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -229,9 +241,7 @@ Created by [machine](#machine) library using `machine.new_key_emulator(string ke
 
 ## Mod libraries
 
-Functions from UnityEngine were renamed in order to follow Lua style and make code cleaner and prettier. Basically: &quot;GUI.DragWindow()&quot;changes to &quot;gui.drag\_window()&quot;.
-
-Warning! Every time when a function returns table it creates a **new** table, not returns a reference to a table, so don&#39;t get big tables such as machineinfo in update loop as these tables uses functions to get values, not stores values itself.
+Warning! Every time when a function returns table it creates a **new** table, not returns a reference to a table. It means that you shouldn`t create big tables such as [`block info`](#block-info) in `fixed_update` loop. Instead, create [`block info`](#block-info) at the top of script or in `play` callback. However, it isn`t necessery, just be careful.
 
 ### Rectangle
 `rect`
