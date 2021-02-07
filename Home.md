@@ -54,9 +54,61 @@ rotor.set_slider('speed', 0.5)
 
 * Adjusting steering angles can be done by creating a new reference controller (or using existing) as shown above and setting desired angle.
 ```lua
-local hinge = machine.get_refs_control(‘hinge’)
+local hinge = machine.get_refs_control('hinge')
 hinge.set_steering(45)
 ```
+
+* Block position, rotation, velocity and other information can be obtained by creating a new block info table.
+```lua
+local machine_info = machine.get_machine_info()
+local starting_block = machine_info.get_block_info(0)
+local position = starting_block.position()
+```
+It is also possible to get information about other players blocks and machines.
+```lua
+for i = 0, players.count() do
+&nbsp;local other_player_mi = machine.get_machine_info(i)
+&nbsp;launch_rocket_at(other_player_mi.get_block_info(0).position())
+end
+```
+* Raycasting may be done using physics raycasting.
+```lua
+local raycast_start = vector.add(starting_block.position(), vector.multiply(starting_block.up(), -0.5))
+local raycast_direction = vector.multiply(starting_block.up(), -1)
+local raycast_hit = physics.raycast(raycast_start, raycast_direction) 
+```
+
+* Near colliders can be found by using sphere overlapping.
+```
+local colliders = physics.overlap_sphere(starting_block.position(), 5)
+for i in pairs(colliders) do
+&nbsp;print(colliders[i].is_block)
+end
+```
+
+* Debug lines can be drawn using lines library.
+```lua
+local line = lines.new_line_renderer()
+line.set_points(vector.new(0, 0, 0), vector.new(10, 10, 10))
+```
+
+* Chat messages can be handled by creating a new chat listener. Don`t forget that you must add listener only after declaring callback function.
+```lua
+local function on_chat(sender, text)
+	print(sender .. ' just said ' .. text)
+end
+
+chat.add_listener(on_chat)
+```
+Write your own chat messages with rich text without any nickname prefix.
+```lua
+chat.set_visible(true)
+
+chat.write_local('<color=\"red\">Only you can see this!</color>')
+chat.write_team('<color=\"red\">Only your team can see this!</color>')
+chat.write_global('<color=\"green\">Hello, everyone!</color>')
+```
+* I`ll be very happy to add new suggested features!
 
 ## Lua Tables
 
