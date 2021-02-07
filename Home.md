@@ -241,7 +241,7 @@ Created by [lines](#lines) library using `lines.new_line_renderer()`.
 
 ## Mod libraries
 
-Warning! Every time when a function returns table it creates a **new** table, not returns a reference to a table. It means that you shouldn`t create big tables such as [`block info`](#block-info) in `fixed_update` loop. Instead, create [`block info`](#block-info) at the top of script or in `play` callback. However, it isn`t necessery, just be careful.
+Warning! Every time when a function returns table it creates a **new** table, not returns a reference to a table. It means that you shouldn't create big tables such as [`block info`](#block-info) in `fixed_update` loop. Instead, create [`block info`](#block-info) at the top of script or in `play` callback. However, it isn't necessery, just be careful.
 
 ### Rectangle
 `rect`
