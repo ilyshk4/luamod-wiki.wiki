@@ -36,6 +36,7 @@ Big thanks to the authors of [UniLua](https://github.com/xebecnan/UniLua).
 local some_key_emulator = machine.new_key_emulator('c')
 some_key_emulator.start()
 some_key_emulator.stop()
+some_key_emulator.click()
 ```
 * Slider values can be changed by creating a new reference controller. Reference controller controls all blocks with same reference key.
 1. Assign reference key to the block. In this case we are using wheels. So, don`t forget to enable automatic mode as we are changing wheels speed, not forcing them to spin. Let`s call them `rotor`.
