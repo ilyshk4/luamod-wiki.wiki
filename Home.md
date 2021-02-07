@@ -139,6 +139,8 @@ Created by [vector library](#vector-1) using `vector.new()`
 
 ### Key Emulator
 
+Created by [machine](#machine) library using `machine.new_key_emulator(string keycode)`lua
+
 | **field**  | **type**                            |
 | ---------- | ----------------------------------- |
 | **start**  | _function_ (no args; `void`)            |
