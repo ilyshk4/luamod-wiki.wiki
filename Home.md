@@ -38,7 +38,7 @@ some_key_emulator.start()
 some_key_emulator.stop()
 some_key_emulator.click()
 ```
-* Slider values can be changed by creating a new reference controller. Reference controller controls all blocks with same reference key.
+* Slider values can be changed by creating a new [`reference controller`](#refs-controller). Reference controller controls all blocks with same reference key.
 1. Assign reference key to the block. In this case we are using wheels. So, don`t forget to enable automatic mode as we are changing wheels speed, not forcing them to spin. Let`s call them `rotor`.
 
 ![Assign reference key to the block.](https://i.imgur.com/woPp6Tk.png)
@@ -47,19 +47,19 @@ some_key_emulator.click()
 
 ![Find out mapper type key name of the slider you are changing.](https://i.imgur.com/8dZKDDo.png)
 
-3. Create a new reference controller and set the speed.
+3. Create a new [`reference controller`](#refs-controller) and set the speed.
 ```lua
 local rotor = machine.get_refs_control('rotor')
 rotor.set_slider('speed', 0.5)
 ```
 
-* Adjusting steering angles can be done by creating a new reference controller (or using existing) as shown above and setting desired angle.
+* Adjusting steering angles can be done by creating a new [`reference controller`](#refs-controller) (or using existing) as shown above and setting desired angle.
 ```lua
 local hinge = machine.get_refs_control('hinge')
 hinge.set_steering(45)
 ```
 
-* Block position, rotation, velocity and other information can be obtained by creating a new block info table.
+* Block position, rotation, velocity and other information can be obtained by creating a new [`block info`](#block-info).
 ```lua
 local machine_info = machine.get_machine_info()
 local starting_block = machine_info.get_block_info(0)
@@ -72,14 +72,14 @@ for i = 0, players.count() do
 &nbsp;launch_rocket_at(other_player_mi.get_block_info(0).position())
 end
 ```
-* Raycasting may be done using physics raycasting.
+* Raycasting may be done using [`physics`](#physics).
 ```lua
 local raycast_start = vector.add(starting_block.position(), vector.multiply(starting_block.up(), -0.5))
 local raycast_direction = vector.multiply(starting_block.up(), -1)
 local raycast_hit = physics.raycast(raycast_start, raycast_direction) 
 ```
 
-* Near colliders can be found by using sphere overlapping.
+* Near colliders can be found by using sphere overlapping using [`physics`](#physics).
 ```
 local colliders = physics.overlap_sphere(starting_block.position(), 5)
 for i in pairs(colliders) do
@@ -87,13 +87,13 @@ for i in pairs(colliders) do
 end
 ```
 
-* Debug lines can be drawn using lines library.
+* Debug lines can be drawn using [`lines`](#lines) library.
 ```lua
 local line = lines.new_line_renderer()
 line.set_points(vector.new(0, 0, 0), vector.new(10, 10, 10))
 ```
 
-* Chat messages can be handled by creating a new chat listener. Don`t forget that you must add listener only after declaring callback function.
+* Chat messages can be handled by creating a new [`chat listener`](#chat). Don`t forget that you must add listener only after declaring callback function.
 ```lua
 local function on_chat(sender, text)
 	print(sender .. ' just said ' .. text)
