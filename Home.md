@@ -1,5 +1,5 @@
 # Lua Scripting Mod User Manual (EN)
-I`ve already notices some mistakes, but i`ll fix them tomorrow. Good night
+I've already notices some mistakes, but i'll fix them tomorrow. Good night
 ## Introduction
 
 This mod provides the ability to create and run Lua scripts in game without any compilation process with multiplayer support allowing you to create much more complex machines. Scripts can only control local player machine; they do not affect the level or other players machines in any way.
