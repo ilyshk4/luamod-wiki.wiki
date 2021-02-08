@@ -76,7 +76,7 @@ local position = starting_block.position()
 - また、他のプレイヤーのブロックやマシンの情報を得ることも可能です。
 
 ```lua
-for i = 0, players.count() do
+for i = 0, players.count() - 1 do
 	local other_player_mi = machine.get_machine_info(i)
 	launch_rocket_at(other_player_mi.get_block_info(0).position())
 end
