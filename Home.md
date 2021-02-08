@@ -212,7 +212,7 @@ Created by [machine](#machine) using `machine.get_machine_info(...)`.
 | **field**                                                       | **type**                                                                                                  |
 | --------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
 | **get_block_info** _(local machine only)_                       | _function_ (args: `string` ref_key, `int` index_of_all _(optional)_; returns [`block info`](#block-info)) |
-| **get_block_info** _(both local and another player\`s machine)_ | _function_ (args: `int` build_index _(optional)_; returns [`block info`](#block-info))                    |
+| **get_block_info** _(both local and another player\`s machine)_ | _function_ (args: `int` build_index; returns [`block info`](#block-info))                    |
 | **block_count**                                                 | _function_ (no args; returns `int`)                                                                       |
 | **cluster_count**                                               | _function_ (no args; returns `int`)                                                                       |
 | **center**                                                      | _function_ (no args; returns [`vector`](#vector))                                                         |
@@ -263,7 +263,7 @@ Created by [lines](#lines) library using `lines.new_line_renderer()`.
 
 ## Mod libraries
 
-Warning! Every time when a function returns table it creates a **new** table, not returns a reference to a table. It means that you shouldn't create big tables such as [`block info`](#block-info) in `fixed_update` loop. Instead, create [`block info`](#block-info) at the top of script or in `play` callback. However, it isn't necessery, just be careful.
+Warning! Every time when a function returns table it creates a **new** table, not returns a reference to a table. It means that you shouldn't create big tables such as [`block info`](#block-info) in `fixed_update` loop. Instead, create [`block info`](#block-info) at the top of script or in the `play` callback. However, it isn't necessery, just be careful.
 
 ### Rectangle
 
@@ -298,7 +298,7 @@ GUI library based on `UnityEngine.GUI` class except for some functions where arg
 | **get_name_of_focused_control**          |                                                                                                                    | `string`                  |
 | **horizontal_scrollbar**                 | [`rectangle`](#rectangle) position, `number` value, `number` size, `number` left_value, `number` right_value       | `number`                  |
 | **horizontal_slider**                    | [`rectangle`](#rectangle) position, `number` value, `number` left_value, `number` right_value                      | `number`                  |
-| **modal_window (arguments are changed)** | `int` id, [`rectangle`](#rectangle) client_rect, `string` text, _function_ (args: `int` window_id; `void`)         | [`rectangle`](#rectangle) |
+| **modal_window** _(arguments were changed)_ | `int` id, [`rectangle`](#rectangle) client_rect, `string` text, _function_ (args: `int` window_id; `void`)         | [`rectangle`](#rectangle) |
 | **password_field**                       | [`rectangle`](#rectangle) position, `string` password, `char` mask                                                 | `string`                  |
 | **repeat_button**                        | [`rectangle`](#rectangle) position, `string` text                                                                  | `boolean`                 |
 | **scroll_to**                            | [`rectangle`](#rectangle) position                                                                                 |                           |
@@ -309,7 +309,7 @@ GUI library based on `UnityEngine.GUI` class except for some functions where arg
 | **unfocus_window**                       |                                                                                                                    |                           |
 | **vertical_scrollbar**                   | [`rectangle`](#rectangle) position, `number` value, `number` size, `number` top_value, `number` buttom_value       | `number`                  |
 | **vertical_slider**                      | [`rectangle`](#rectangle) position, `number` value, `number` top_value, `number` buttom_value                      | `number`                  |
-| **window (arguments are changed)**       | `int` window_id, [`rectangle`](#rectangle) client_rect, `string` title, _function_ (args: `int` window_id; `void`) | [`rectangle`](#rectangle) |
+| **window** _(arguments are changed)_       | `int` window_id, [`rectangle`](#rectangle) client_rect, `string` title, _function_ (args: `int` window_id; `void`) | [`rectangle`](#rectangle) |
 
 ### Vector
 
@@ -319,7 +319,7 @@ Basic Vector4 library based on `UnityEngine.Vector4`. See Unity Scripting API ab
 
 | **function**       | **arguments**                                                                              | **return values**                       |
 | ------------------ | ------------------------------------------------------------------------------------------ | --------------------------------------- |
-| **new**            | `number` _(optional)_, `number` _(optional)_, `number` _(optional)_, `number` _(optional)_ | [`vector`](#vector)                     |
+| **new**            | `number` w _(optional)_, `number` y _(optional)_, `number` z _(optional)_, `number` w _(optional)_ | [`vector`](#vector)                     |
 | **distance**       | [`vector`](#vector) a, [`vector`](#vector) b                                               | `number`                                |
 | **dot**            | [`vector`](#vector) a, [`vector`](#vector) b                                               | `number`                                |
 | **lerp**           | [`vector`](#vector) a, [`vector`](#vector) b, `number` t                                   | [`vector`](#vector)                     |
@@ -329,7 +329,7 @@ Basic Vector4 library based on `UnityEngine.Vector4`. See Unity Scripting API ab
 | **min**            | [`vector`](#vector) lhs, [`vector`](#vector) rhs                                           | [`vector`](#vector)                     |
 | **move_towards**   | [`vector`](#vector) current, [`vector`](#vector) target, `number` max_distance_delta       | [`vector`](#vector)                     |
 | **normalize**      | [`vector`](#vector) a                                                                      | [`vector`](#vector)                     |
-| **project**        | [`vector`](#vector) a, [`vector`](#vector) b                                               | [`vector`](#vector) [`vector`](#vector) |
+| **project**        | [`vector`](#vector) a, [`vector`](#vector) b                                               | [`vector`](#vector)|
 | **scale**          | [`vector`](#vector) a, [`vector`](#vector) b                                               | [`vector`](#vector)                     |
 | **add**            | [`vector`](#vector) a, [`vector`](#vector) b                                               | [`vector`](#vector)                     |
 | **subtract**       | [`vector`](#vector) a, [`vector`](#vector) b                                               | [`vector`](#vector)                     |
