@@ -431,6 +431,9 @@ Vector4ライブラリは `UnityEngine.Vector4`をベースにしています。
 | **function** | **arguments** | **return values** |
 | ------------ | ------------- | ----------------- |
 | **count**    |               | `int`             |
+| **get**    |`int` player_index               | `int`             |
+| **by_id**    | `int` network_id               | `int`             |
+| **get_all**    |               | [`player info`](#player-info) array             |
 
 ### Lines
 
