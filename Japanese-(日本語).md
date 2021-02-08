@@ -321,7 +321,7 @@ GUIライブラリは `UnityEngine.GUI` クラスをベースにしています�
 | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | ------------------------- |
 | **label**                                | [`rectangle`](#rectangle) position, `string` text                                                                  |                           |
 | **button**                               | [`rectangle`](#rectangle) position, `string` text                                                                  | `boolean`                 |
-| **toggle**                               | [`rectangle`](#rectangle) position, `boolean` value, `string` text                                                                  | `boolean`                 |
+| **toggle** __not added yet__                               | [`rectangle`](#rectangle) position, `boolean` value, `string` text                                                                  | `boolean`                 |
 | **begin_group**                          | [`rectangle`](#rectangle) position                                                                                 |                           |
 | **begin_scroll_view**                    | [`rectangle`](#rectangle) position, [`vector`](#vector) scroll_position, [`rectangle`](#rectangle) view_rect       |                           |
 | **box**                                  | [`rectangle`](#rectangle) position, `string` text                                                                  |                           |
