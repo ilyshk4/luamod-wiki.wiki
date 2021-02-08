@@ -186,7 +186,7 @@ Created by [machine](#machine) library using `machine.new_refs_control(...)`.
 
 ブロックの情報
 
-Created by [machine info](#machine-info) using `machine.get_block_info(...)`.
+Created by [machine info](#machine-info) using `machine_info.get_block_info(...)`.
 
 | **field**            | **type**                                          |
 | -------------------- | ------------------------------------------------- |
@@ -219,7 +219,7 @@ Created by [machine](#machine) using `machine.get_machine_info(...)`.
 | **field**                                                       | **type**                                                                                                  |
 | --------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
 | **get_block_info** _(local machine only)_                       | _function_ (args: `string` ref_key, `int` index_of_all _(optional)_; returns [`block info`](#block-info)) |
-| **get_block_info** _(both local and another player\`s machine)_ | _function_ (args: `int` build_index _(optional)_; returns [`block info`](#block-info))                    |
+| **get_block_info** _(both local and another player\`s machine)_ | _function_ (args: `int` build_index; returns [`block info`](#block-info))                    |
 | **block_count**                                                 | _function_ (no args; returns `int`)                                                                       |
 | **cluster_count**                                               | _function_ (no args; returns `int`)                                                                       |
 | **center**                                                      | _function_ (no args; returns [`vector`](#vector))                                                         |
@@ -313,18 +313,18 @@ GUIライブラリは `UnityEngine.GUI` クラスをベースにしています�
 | **get_name_of_focused_control**          |                                                                                                                    | `string`                  |
 | **horizontal_scrollbar**                 | [`rectangle`](#rectangle) position, `number` value, `number` size, `number` left_value, `number` right_value       | `number`                  |
 | **horizontal_slider**                    | [`rectangle`](#rectangle) position, `number` value, `number` left_value, `number` right_value                      | `number`                  |
-| **modal_window (arguments are changed)** | `int` id, [`rectangle`](#rectangle) client_rect, `string` text, _function_ (args: `int` window_id; `void`)         | [`rectangle`](#rectangle) |
+| **modal_window)** _(arguments are changed)_ | `int` id, [`rectangle`](#rectangle) client_rect, `string` text, _function_ (args: `int` window_id; `void`)         | [`rectangle`](#rectangle) |
 | **password_field**                       | [`rectangle`](#rectangle) position, `string` password, `char` mask                                                 | `string`                  |
 | **repeat_button**                        | [`rectangle`](#rectangle) position, `string` text                                                                  | `boolean`                 |
 | **scroll_to**                            | [`rectangle`](#rectangle) position                                                                                 |                           |
-| **selection_grid**                       | [`rectangle`](#rectangle) position, `int` selected, `string` array texts, `int` \x_count                           | `int`                     |
+| **selection_grid**                       | [`rectangle`](#rectangle) position, `int` selected, `string` array texts, `int` x_count                           | `int`                     |
 | **set_next_control_name**                | `string` name                                                                                                      |                           |
 | **text_area**                            | [`rectangle`](#rectangle) position, `string` text                                                                  | `string`                  |
 | **text_field**                           | [`rectangle`](#rectangle) position, `string` text                                                                  | `string`                  |
 | **unfocus_window**                       |                                                                                                                    |                           |
 | **vertical_scrollbar**                   | [`rectangle`](#rectangle) position, `number` value, `number` size, `number` top_value, `number` buttom_value       | `number`                  |
 | **vertical_slider**                      | [`rectangle`](#rectangle) position, `number` value, `number` top_value, `number` buttom_value                      | `number`                  |
-| **window (arguments are changed)**       | `int` window_id, [`rectangle`](#rectangle) client_rect, `string` title, _function_ (args: `int` window_id; `void`) | [`rectangle`](#rectangle) |
+| **window** _(arguments are changed)_       | `int` window_id, [`rectangle`](#rectangle) client_rect, `string` title, _function_ (args: `int` window_id; `void`) | [`rectangle`](#rectangle) |
 
 ### Vector
 
@@ -336,7 +336,7 @@ Vector4ライブラリは `UnityEngine.Vector4`をベースにしています。
 
 | **function**       | **arguments**                                                                              | **return values**                       |
 | ------------------ | ------------------------------------------------------------------------------------------ | --------------------------------------- |
-| **new**            | `number` _(optional)_, `number` _(optional)_, `number` _(optional)_, `number` _(optional)_ | [`vector`](#vector)                     |
+| **new**            | `number` x _(optional)_, `number` y _(optional)_, `number` z _(optional)_, `number` w _(optional)_ | [`vector`](#vector)                     |
 | **distance**       | [`vector`](#vector) a, [`vector`](#vector) b                                               | `number`                                |
 | **dot**            | [`vector`](#vector) a, [`vector`](#vector) b                                               | `number`                                |
 | **lerp**           | [`vector`](#vector) a, [`vector`](#vector) b, `number` t                                   | [`vector`](#vector)                     |
@@ -346,7 +346,7 @@ Vector4ライブラリは `UnityEngine.Vector4`をベースにしています。
 | **min**            | [`vector`](#vector) lhs, [`vector`](#vector) rhs                                           | [`vector`](#vector)                     |
 | **move_towards**   | [`vector`](#vector) current, [`vector`](#vector) target, `number` max_distance_delta       | [`vector`](#vector)                     |
 | **normalize**      | [`vector`](#vector) a                                                                      | [`vector`](#vector)                     |
-| **project**        | [`vector`](#vector) a, [`vector`](#vector) b                                               | [`vector`](#vector) [`vector`](#vector) |
+| **project**        | [`vector`](#vector) a, [`vector`](#vector) b                                               | [`vector`](#vector) |
 | **scale**          | [`vector`](#vector) a, [`vector`](#vector) b                                               | [`vector`](#vector)                     |
 | **add**            | [`vector`](#vector) a, [`vector`](#vector) b                                               | [`vector`](#vector)                     |
 | **subtract**       | [`vector`](#vector) a, [`vector`](#vector) b                                               | [`vector`](#vector)                     |
