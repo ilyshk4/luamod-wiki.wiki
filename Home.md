@@ -36,7 +36,7 @@ Big thanks to the authors of [UniLua](https://github.com/xebecnan/UniLua).
   - `update` called each frame update. Used to get [player input](#Input).
   - `late_update` called after frame update.
   - `fixed_update` called fixed times per second. Used for physics and so. Put all your cool code here.
-  - `on_gui` called only to draw [GUI](#graphical_user_interface) on screen.
+  - `on_gui` called only to draw [GUI](#graphical-user-interface) on screen.
 - Key emulation is provided by [key emulator](#key-emulator), it can be started, stopped or just clicked:
 
 ```lua
@@ -181,7 +181,7 @@ Created by [machine](#machine) library using `machine.new_refs_control(...)`.
 
 ### Block Info
 
-Created by [machine info](#machine-info) using `machine.get_block_info(...)`.
+Created by [machine info](#machine-info) using `machine_info.get_block_info(...)`.
 
 | **field**            | **type**                                          |
 | -------------------- | ------------------------------------------------- |
