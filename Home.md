@@ -1,3 +1,4 @@
+# Version 1.1.1
 # Other Languages
 [Japanese (日本語)](https://github.com/ilyshk4/luamod-wiki/wiki/Japanese-(%E6%97%A5%E6%9C%AC%E8%AA%9E))
 
