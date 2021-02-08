@@ -368,11 +368,9 @@ Vector4ライブラリは `UnityEngine.Vector4`をベースにしています。
 
 | **function**         | **arguments**     | **return values**                             |
 | -------------------- | ----------------- | --------------------------------------------- |
-| **new_key_emulator** | `string` key_code | table ([`key emulator`]())                    |
-| **get_refs_control** | `string` ref_key  | table ([`refs controller`](#refs-controller)) |
-| **get_machine_info** |                   | table ([`machine info`](#machine-info))       |
-| **get_machine_info** | `string` nickname | table ([`machine info`](#machine-info))       |
-| **get_machine_info** | `int` player_id   | table ([`machine info`](#machine-info))       |
+| **new_key_emulator** | `string` key_code | [`key emulator`]())                    |
+| **get_refs_control** | `string` ref_key  | [`refs controller`](#refs-controller)) |
+| **get_machine_info** |                   | [`machine info`](#machine-info))       |
 
 ### Input
 
