@@ -1,6 +1,7 @@
 # Other Languages
 [Japanese (日本語)](https://github.com/ilyshk4/luamod-wiki/wiki/Japanese-(%E6%97%A5%E6%9C%AC%E8%AA%9E))
-Thanks to [kudan](https://twitter.com/kudan_b) for the translation!
+
+Thanks to [kudan](https://twitter.com/kudan_b) for the japanese translation!
 
 # Lua Scripting Mod User Manual (EN)
 
