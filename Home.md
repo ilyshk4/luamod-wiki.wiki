@@ -264,6 +264,22 @@ Created by [lines](#lines) library using `lines.new_line_renderer()`.
 | **set_width**  | _function_ (`number` start_size, `number` end_size; `void`)             |
 | **set_color**  | _function_ ([`vector`](#vector) color; `void`)                          |
 
+### Player Info
+
+Created by [players](#players) library using `players.get(...)` and other.
+
+| **field**      | **type**                                                                |
+| -------------- | ----------------------------------------------------------------------- |
+| **in_local_sim** | _function_ (no args; returns `boolean`) |
+| **is_host** | _function_ (no args; `boolean`) |
+| **is_local_player** | _function_ (no args; returns `boolean`) |
+| **is_spectator** | _function_ (no args; returns `boolean`) |
+| **is_simulating** | _function_ (no args; returns `boolean`) |
+| **name** | _function_ (no args; returns `string`) |
+| **id** | _function_ (no args; returns `int`) |
+| **team** | _function_ (no args; returns `id`) |
+| **get_machine_info** | _function_ (no args; returns [`machine info`](#machine-info)) |
+
 ## Mod libraries
 
 Warning! Every time when a function returns table it creates a **new** table, not returns a reference to a table. It means that you shouldn't create big tables such as [`block info`](#block-info) in `fixed_update` loop. Instead, create [`block info`](#block-info) at the top of script or in the `play` callback. However, it isn't necessery, just be careful.
