@@ -77,8 +77,11 @@ local position = starting_block.position()
 
 ```lua
 for i = 0, players.count() - 1 do
-	local other_player_mi = machine.get_machine_info(i)
-	launch_rocket_at(other_player_mi.get_block_info(0).position())
+	local player = players.get(i)
+	if not player.is_local_player() then
+		local enemy_position = players.get(i).get_machine_info().get_block_info(0).position()
+		print('enemy at height ' .. enemy_position.y)
+	end
 end
 ```
 
