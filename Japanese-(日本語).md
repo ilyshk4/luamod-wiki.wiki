@@ -1,4 +1,4 @@
-## Mod Version: `1.1.1`
+## Mod Version: `1.1.2`
 # Lua Scripting Mod ユーザーマニュアル (JP)
 
 ## 導入
