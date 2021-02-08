@@ -302,7 +302,7 @@ GUI library based on `UnityEngine.GUI` class except for some functions where arg
 | **password_field**                       | [`rectangle`](#rectangle) position, `string` password, `char` mask                                                 | `string`                  |
 | **repeat_button**                        | [`rectangle`](#rectangle) position, `string` text                                                                  | `boolean`                 |
 | **scroll_to**                            | [`rectangle`](#rectangle) position                                                                                 |                           |
-| **selection_grid**                       | [`rectangle`](#rectangle) position, `int` selected, `string` array texts, `int` \x_count                           | `int`                     |
+| **selection_grid**                       | [`rectangle`](#rectangle) position, `int` selected, `string` array texts, `int` x_count                           | `int`                     |
 | **set_next_control_name**                | `string` name                                                                                                      |                           |
 | **text_area**                            | [`rectangle`](#rectangle) position, `string` text                                                                  | `string`                  |
 | **text_field**                           | [`rectangle`](#rectangle) position, `string` text                                                                  | `string`                  |
