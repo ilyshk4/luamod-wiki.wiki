@@ -239,7 +239,7 @@ Created by [machine](#machine) using `machine.get_machine_info(...)`.
 
 ### Raycast Hit
 
-レイキャストのヒント
+レイキャストのヒット判定
 
 Created by [physics](#physics) using `physics.raycast(...)`.
 
