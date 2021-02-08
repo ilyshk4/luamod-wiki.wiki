@@ -239,7 +239,7 @@ Created by [machine](#machine) using `machine.get_machine_info(...)`.
 | **infinite_ammo**                                               | _function_ (no args; returns `boolean`)                                                                   |
 | **is_dragging_blocks**                                          | _function_ (no args; returns `boolean`)                                                                   |
 | **team**                                                        | _function_ (no args; returns `int`)                                                                       |
-
+| **is_simulating**                                                        | _function_ (no args; returns `boolean`)                                                                       |
 ### Raycast Hit
 
 レイキャストのヒット判定
