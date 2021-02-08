@@ -1,0 +1,476 @@
+# Lua Scripting Mod ユーザーマニュアル (JP)
+
+## 導入
+
+このmodは、コンパイルの手順を踏まずにゲーム内でLuaスクリプトを作成して実行する機能を提供し、マルチプレイにも対応することで、より複雑なマシンを作成することを補助します。スクリプトはローカルプレイヤーのマシンのみ制御でき、レベルオブジェクトやほかのプレイヤーのマシンには一切影響を与えません。
+
+ [UniLua](https://github.com/xebecnan/UniLua)の著者さんありがとう！
+
+## 便利なリンク
+
+- [Lua 5.2 Reference Manual.](https://www.lua.org/manual/5.2/)
+- [Unity – Manual: Order of execution for event functions.](https://docs.unity3d.com/Manual/ExecutionOrder.html)
+- [UnityEngine.GUI.](https://docs.unity3d.com/ru/current/ScriptReference/GUI.html)
+- [Unity – Scripting API: Vector4.](https://docs.unity3d.com/ScriptReference/Vector4.html)
+- [Unity – Scripting API: Rect.](https://docs.unity3d.com/ScriptReference/Rect.html)
+- [Unity – Scripting API: Input.](https://docs.unity3d.com/ScriptReference/Input.html)
+- [Unity – Scripting API: Physics.](https://docs.unity3d.com/ScriptReference/Physics.html)
+
+## このModでできること
+
+- マシンをロードしたり、新規作成したりすると、MODはそのマシンのLuaRootファイルを探し、あれば自動的にロードします。無い場合は、現在のマシンに新しいLuaRootを作成します。
+- LuaRootは全てのLuaファイルやフォルダが格納されているディレクトリです。Ctrl+Lを押すと表示されるModメニューの`Open LuaRoot`ボタンでこのフォルダを開けます。
+- マシンを再生すると、Modは`main.lua`というスクリプトを実行し、致命的なエラーが無ければ、ModはLuaRootをマシンに保存します。
+- マシンを保存すると、Luaのセーブも行われます。`Save LuaRoot manualy`ボタンでも保存されます。
+- Machineのスクリプトには全てのunityのコールバックが含まれます。デフォルトのLuaスクリプトファイルには全てのコールバックについて簡単な説明書きが書いてあります。
+
+## このModの概要
+
+- 主な機能として、play、update、late_update、fixed_update、on_guiがあります。これらに関しては[Unity Scripting API](https://docs.unity3d.com/Manual/ExecutionOrder.html) を参照してください。
+  - `play` はシミュレーション開始時に読み込まれます。ほとんど役に立ちません。
+  - `update` はフレーム更新のたびに読み込まれます。 [プレイヤーの入力の検出](#Input)に用います。
+  - `late_update` はフレーム更新後に呼び出されます。
+  - `fixed_update` は1秒ごとに一定回数（100Hz）呼び出されます。物理演算などに用います。
+  - `on_gui` は、画面上にGUIを描画するためだけに呼び出されます。
+- キーのエミュレートは [key emulator](#key-emulator)によって行います。起動、停止、クリックを行うことができます。
+
+```lua
+local some_key_emulator = machine.new_key_emulator('c')
+some_key_emulator.start()
+some_key_emulator.stop()
+some_key_emulator.click()
+```
+
+- パーツ設定のそれぞれのスライダーの値は、新しい [`reference controller`](#refs-controller)を作成することで変更できます。reference controllerは、同じ`reference key`が与えられたパーツには同じ制御を行います。
+
+1. ブロックに`reference key`を割り当てます。ここでは車輪を用います。車輪を強制的に回転させるのではなく、速度を変えているので、自動をオンにするのを忘れないようにしましょう。この画像の場合、`reference key`は `rotor`と名付けました。
+
+![Assign reference key to the block.](https://i.imgur.com/woPp6Tk.png)
+
+2. 変更したいスライダーのmapper typeを調べます。`ctrl+L`を押した状態でパーツ設定を開くと確認できます。 ここでは `speed`のスライダーの値を変更することにします。
+
+![Find out mapper type key name of the slider you are changing.](https://i.imgur.com/8dZKDDo.png)
+
+3. 新しい [`reference controller`](#refs-controller) を作り、速度を設定します。
+
+```lua
+local rotor = machine.get_refs_control('rotor')
+rotor.set_slider('speed', 0.5)
+```
+
+- ステアリングヒンジ等の操舵角の調整は、[`reference controller`](#refs-controller)を作成し、`set_steering`を用い、以下のように行えます。
+
+```lua
+local hinge = machine.get_refs_control('hinge')
+hinge.set_steering(45)
+```
+
+- ブロックの位置や回転、速度などの情報は、新たに[`block info`](#block-info)を作成することで取得できます。
+
+```lua
+local machine_info = machine.get_machine_info()
+local starting_block = machine_info.get_block_info(0)
+local position = starting_block.position()
+```
+
+- また、他のプレイヤーのブロックやマシンの情報を得ることも可能です。
+
+```lua
+for i = 0, players.count() do
+	local other_player_mi = machine.get_machine_info(i)
+	launch_rocket_at(other_player_mi.get_block_info(0).position())
+end
+```
+
+- レイキャスト（センサーみたいなこと）は[`physics`](#physics)を用いて行えます。
+
+```lua
+local raycast_start = vector.add(starting_block.position(), vector.multiply(starting_block.up(), -0.5))
+local raycast_direction = vector.multiply(starting_block.up(), -1)
+local raycast_hit = physics.raycast(raycast_start, raycast_direction)
+```
+
+- 指定された半径内のコライダー情報の取得なんかも[`physics`](#physics)でできます。
+
+```lua
+local colliders = physics.overlap_sphere(starting_block.position(), 5)
+for i in pairs(colliders) do
+	print(colliders[i].is_block)
+end
+```
+
+- 線の描画は[`lines`](#lines)を使って行います。
+
+```lua
+local line = lines.new_line_renderer()
+line.set_points(vector.new(0, 0, 0), vector.new(10, 10, 10))
+```
+
+- チャットメッセージは、新しい[`chat listener`](#chat)を作成することで処理できます。 コールバック関数を宣言した後にリスナーを追加しなければならないことを忘れずに。
+
+```lua
+local function on_chat(sender, text)
+	print(sender .. ' just said ' .. text)
+end
+
+chat.add_listener(on_chat)
+```
+
+頭にニックネームをつけずにリッチテキストでチャットメッセージを書く事ができます。
+
+```lua
+chat.set_visible(true)
+
+chat.write_local('<color=\"red\">Only you can see this!</color>')
+chat.write_team('<color=\"red\">Only your team can see this!</color>')
+chat.write_global('<color=\"green\">Hello, everyone!</color>')
+```
+
+- 新しい機能もドシドシ募集中！
+
+## Luaのテーブル
+
+このModで使われているLuaインタプリンタにはオブジェクト指向プログラミングのようなものはありませんが、テーブル型はあります！テーブル型は値を格納したり、関数を格納したりできます。但し参照は無く、毎回新しいテーブルが生成されるだけなので注意してください（参照はいずれ導入するかも）。
+
+### Rectangle
+
+矩形
+
+Created by [rectangle library](#rectangle-1) using `rect.new(...)`
+
+| **field**  | **type** |
+| ---------- | -------- |
+| **x**      | `int`    |
+| **y**      | `int`    |
+| **width**  | `int`    |
+| **height** | `int`    |
+
+### Vector
+
+ベクトル
+
+Created by [vector library](#vector-1) using `vector.new(...)`
+
+| **field** | **type** |
+| --------- | -------- |
+| **x**     | `number` |
+| **y**     | `number` |
+| **z**     | `number` |
+| **w**     | `number` |
+
+### Key Emulator
+
+キーのエミュレーター
+
+Created by [machine](#machine) library using `machine.new_key_emulator(...)`.
+
+| **field**  | **type**                                |
+| ---------- | --------------------------------------- |
+| **start**  | _function_ (no args; `void`)            |
+| **stop**   | _function_ (no args; `void`)            |
+| **click**  | _function_ (no args; `void`)            |
+| **active** | _function_ (no args; returns `boolean`) |
+
+### Refs Controller
+
+リファレンスコントローラー
+
+Created by [machine](#machine) library using `machine.new_refs_control(...)`.
+
+| **field**        | **type**                                                       |
+| ---------------- | -------------------------------------------------------------- |
+| **set_slider**   | _function_ (args: `string` mapper_key, `number` value; `void`) |
+| **set_steering** | _function_ (args: `number` angle; `void`)                      |
+
+### Block Info
+
+ブロックの情報
+
+Created by [machine info](#machine-info) using `machine.get_block_info(...)`.
+
+| **field**            | **type**                                          |
+| -------------------- | ------------------------------------------------- |
+| **position**         | _function_ (no args; returns [`vector`](#vector)) |
+| **forward**          | _function_ (no args; returns [`vector`](#vector)) |
+| **right**            | _function_ (no args; returns [`vector`](#vector)) |
+| **up**               | _function_ (no args; returns [`vector`](#vector)) |
+| **rotation**         | _function_ (no args; returns [`vector`](#vector)) |
+| **being_vacuumed**   | _function_ (no args; returns `boolean`)           |
+| **id**               | _function_ (no args; returns `int`)               |
+| **build_index**      | _function_ (no args; returns `int`)               |
+| **health**           | _function_ (no args; returns `number`)            |
+| **burning**          | _function_ (no args; returns `boolean`)           |
+| **flipped**          | _function_ (no args; returns `boolean`)           |
+| **frozen**           | _function_ (no args; returns `boolean`)           |
+| **in_wind**          | _function_ (no args; returns `boolean`)           |
+| **destroyed**        | _function_ (no args; returns `boolean`)           |
+| **zero_g**           | _function_ (no args; returns `boolean`)           |
+| **original_mass**    | _function_ (no args; returns `number`)            |
+| **scale**            | _function_ (no args; returns [`vector`](#vector)) |
+| **velocity**         | _function_ (no args; returns [`vector`](#vector)) |
+| **angular_velocity** | _function_ (no args; returns [`vector`](#vector)) |
+
+### Machine Info
+
+マシンの情報
+
+Created by [machine](#machine) using `machine.get_machine_info(...)`.
+
+| **field**                                                       | **type**                                                                                                  |
+| --------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| **get_block_info** _(local machine only)_                       | _function_ (args: `string` ref_key, `int` index_of_all _(optional)_; returns [`block info`](#block-info)) |
+| **get_block_info** _(both local and another player\`s machine)_ | _function_ (args: `int` build_index _(optional)_; returns [`block info`](#block-info))                    |
+| **block_count**                                                 | _function_ (no args; returns `int`)                                                                       |
+| **cluster_count**                                               | _function_ (no args; returns `int`)                                                                       |
+| **center**                                                      | _function_ (no args; returns [`vector`](#vector))                                                         |
+| **mass**                                                        | _function_ (no args; returns `number`)                                                                    |
+| **middle**                                                      | _function_ (no args; returns [`vector`](#vector))                                                         |
+| **name**                                                        | _function_ (no args; returns `string`)                                                                    |
+| **player_id**                                                   | _function_ (no args; returns `int`)                                                                       |
+| **position**                                                    | _function_ (no args; returns [`vector`](#vector))                                                         |
+| **rotation**                                                    | _function_ (no args; returns [`vector`](#vector))                                                         |
+| **velocity**                                                    | _function_ (no args; returns [`vector`](#vector))                                                         |
+| **angular_velocity**                                            | _function_ (no args; returns [`vector`](#vector))                                                         |
+| **size**                                                        | _function_ (no args; returns [`vector`](#vector))                                                         |
+| **unbreakable**                                                 | _function_ (no args; returns `boolean`)                                                                   |
+| **infinite_ammo**                                               | _function_ (no args; returns `boolean`)                                                                   |
+| **is_dragging_blocks**                                          | _function_ (no args; returns `boolean`)                                                                   |
+| **team**                                                        | _function_ (no args; returns `int`)                                                                       |
+
+### Raycast Hit
+
+レイキャストのヒント
+
+Created by [physics](#physics) using `physics.raycast(...)`.
+
+| **field**          | **type**                                                  |
+| ------------------ | --------------------------------------------------------- |
+| **distance**       | `number`                                                  |
+| **point**          | [`vector`](#vector)                                       |
+| **normal**         | [`vector`](#vector)                                       |
+| **is_block**       | `boolean`                                                 |
+| **get_block_info** | _function_ (no args; returns [`block info`](#block-info)) |
+
+### Collider
+
+コライダー
+
+Created by [physics](#physics) using `physics.overlap_sphere(...)`.
+
+| **field**          | **type**                                                  |
+| ------------------ | --------------------------------------------------------- |
+| **is_block**       | `boolean`                                                 |
+| **get_block_info** | _function_ (no args; returns [`block info`](#block-info)) |
+
+### Line Renderer (WIP)
+
+線の描画
+
+Created by [lines](#lines) library using `lines.new_line_renderer()`.
+
+| **field**      | **type**                                                                |
+| -------------- | ----------------------------------------------------------------------- |
+| **set_points** | _function_ ([`vector`](#vector) start, [`vector`](#vector) end; `void`) |
+| **set_width**  | _function_ (`number` start_size, `number` end_size; `void`)             |
+| **set_color**  | _function_ ([`vector`](#vector) color; `void`)                          |
+
+## Mod libraries
+
+注意！関数がテーブルを返すたびに、そのテーブルに参照を返すのではなく、**新しい**テーブルを作成します。つまり、`fixed_update`ループの中では、[`block_info`](#block-info)のような大きなテーブルは作ってはいけません。代わりに、スクリプトの先頭や`play`コールバックで[`block info`](#block-info) を作成するようにしてください。
+
+### Rectangle
+
+矩形
+
+`rect`
+
+GUIで使います。
+
+| **function** | **arguments**                                                                                   | **return values**         |
+| ------------ | ----------------------------------------------------------------------------------------------- | ------------------------- |
+| **new**      | `int` x _(optional)_, `int` y _(optional)_, `int` width _(optional)_, `int` height _(optional)_ | [`rectangle`](#rectangle) |
+
+### Graphical user interface
+
+`gui`
+
+GUIライブラリは `UnityEngine.GUI` クラスをベースにしていますが、引数が変更されたクラスもあります。詳しくは[Useful Links](#useful-links)のUnity Scripting APIを参照してください。
+
+| **function**                             | **arguments**                                                                                                      | **return values**         |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | ------------------------- |
+| **label**                                | [`rectangle`](#rectangle) position, `string` text                                                                  |                           |
+| **button**                               | [`rectangle`](#rectangle) position, `string` text                                                                  | `boolean`                 |
+| **begin_group**                          | [`rectangle`](#rectangle) position                                                                                 |                           |
+| **begin_scroll_view**                    | [`rectangle`](#rectangle) position, [`vector`](#vector) scroll_position, [`rectangle`](#rectangle) view_rect       |                           |
+| **box**                                  | [`rectangle`](#rectangle) position, `string` text                                                                  |                           |
+| **bring_window_to_front**                | `int` window_id                                                                                                    |                           |
+| **bring_window_to_back**                 | `int` window_id                                                                                                    |                           |
+| **drag_window**                          |                                                                                                                    |                           |
+| **end_group**                            |                                                                                                                    |                           |
+| **end_scroll_view**                      |                                                                                                                    |                           |
+| **focus_control**                        | `string` name                                                                                                      |                           |
+| **focus_window**                         | `string` name                                                                                                      |                           |
+| **get_name_of_focused_control**          |                                                                                                                    | `string`                  |
+| **horizontal_scrollbar**                 | [`rectangle`](#rectangle) position, `number` value, `number` size, `number` left_value, `number` right_value       | `number`                  |
+| **horizontal_slider**                    | [`rectangle`](#rectangle) position, `number` value, `number` left_value, `number` right_value                      | `number`                  |
+| **modal_window (arguments are changed)** | `int` id, [`rectangle`](#rectangle) client_rect, `string` text, _function_ (args: `int` window_id; `void`)         | [`rectangle`](#rectangle) |
+| **password_field**                       | [`rectangle`](#rectangle) position, `string` password, `char` mask                                                 | `string`                  |
+| **repeat_button**                        | [`rectangle`](#rectangle) position, `string` text                                                                  | `boolean`                 |
+| **scroll_to**                            | [`rectangle`](#rectangle) position                                                                                 |                           |
+| **selection_grid**                       | [`rectangle`](#rectangle) position, `int` selected, `string` array texts, `int` \x_count                           | `int`                     |
+| **set_next_control_name**                | `string` name                                                                                                      |                           |
+| **text_area**                            | [`rectangle`](#rectangle) position, `string` text                                                                  | `string`                  |
+| **text_field**                           | [`rectangle`](#rectangle) position, `string` text                                                                  | `string`                  |
+| **unfocus_window**                       |                                                                                                                    |                           |
+| **vertical_scrollbar**                   | [`rectangle`](#rectangle) position, `number` value, `number` size, `number` top_value, `number` buttom_value       | `number`                  |
+| **vertical_slider**                      | [`rectangle`](#rectangle) position, `number` value, `number` top_value, `number` buttom_value                      | `number`                  |
+| **window (arguments are changed)**       | `int` window_id, [`rectangle`](#rectangle) client_rect, `string` title, _function_ (args: `int` window_id; `void`) | [`rectangle`](#rectangle) |
+
+### Vector
+
+ベクトル
+
+`vector`
+
+Vector4ライブラリは `UnityEngine.Vector4`をベースにしています。 詳しくは[Useful Links](#useful-links)のUnity Scripting APIを参照してください。
+
+| **function**       | **arguments**                                                                              | **return values**                       |
+| ------------------ | ------------------------------------------------------------------------------------------ | --------------------------------------- |
+| **new**            | `number` _(optional)_, `number` _(optional)_, `number` _(optional)_, `number` _(optional)_ | [`vector`](#vector)                     |
+| **distance**       | [`vector`](#vector) a, [`vector`](#vector) b                                               | `number`                                |
+| **dot**            | [`vector`](#vector) a, [`vector`](#vector) b                                               | `number`                                |
+| **lerp**           | [`vector`](#vector) a, [`vector`](#vector) b, `number` t                                   | [`vector`](#vector)                     |
+| **lerp_unclamped** | [`vector`](#vector) a, [`vector`](#vector) b, `number` t                                   | [`vector`](#vector)                     |
+| **magnitude**      | [`vector`](#vector) a                                                                      | `number`                                |
+| **max**            | [`vector`](#vector) lhs, [`vector`](#vector) rhs                                           | [`vector`](#vector)                     |
+| **min**            | [`vector`](#vector) lhs, [`vector`](#vector) rhs                                           | [`vector`](#vector)                     |
+| **move_towards**   | [`vector`](#vector) current, [`vector`](#vector) target, `number` max_distance_delta       | [`vector`](#vector)                     |
+| **normalize**      | [`vector`](#vector) a                                                                      | [`vector`](#vector)                     |
+| **project**        | [`vector`](#vector) a, [`vector`](#vector) b                                               | [`vector`](#vector) [`vector`](#vector) |
+| **scale**          | [`vector`](#vector) a, [`vector`](#vector) b                                               | [`vector`](#vector)                     |
+| **add**            | [`vector`](#vector) a, [`vector`](#vector) b                                               | [`vector`](#vector)                     |
+| **subtract**       | [`vector`](#vector) a, [`vector`](#vector) b                                               | [`vector`](#vector)                     |
+| **negative**       | [`vector`](#vector) a                                                                      | [`vector`](#vector)                     |
+| **multiply**       | [`vector`](#vector) a, `number` b                                                          | [`vector`](#vector)                     |
+| **equals**         | [`vector`](#vector) a, [`vector`](#vector) b                                               | `boolean`                               |
+| **look_rotation**  | [`vector`](#vector) a                                                                      | [`vector`](#vector)                     |
+
+### Machine
+
+マシン
+
+`machine`
+
+キーのエミュレート、スライダとステアリングの制御、マシン情報のためのライブラリ。
+
+| **function**         | **arguments**     | **return values**                             |
+| -------------------- | ----------------- | --------------------------------------------- |
+| **new_key_emulator** | `string` key_code | table ([`key emulator`]())                    |
+| **get_refs_control** | `string` ref_key  | table ([`refs controller`](#refs-controller)) |
+| **get_machine_info** |                   | table ([`machine info`](#machine-info))       |
+| **get_machine_info** | `string` nickname | table ([`machine info`](#machine-info))       |
+| **get_machine_info** | `int` player_id   | table ([`machine info`](#machine-info))       |
+
+### Input
+
+入力
+
+`input`
+
+キーボード、マウス、ジョイスティックなどから直接入力を行うためのライブラリ。詳しくは[Useful Links](#useful-links)のUnity Scripting APIを参照してください。
+
+| **function**                | **arguments**      | **return values**   |
+| --------------------------- | ------------------ | ------------------- |
+| **mouse_screen_position**   |                    | [`vector`](#vector) |
+| **mouse_raycast_hit_point** |                    | [`vector`](#vector) |
+| **get_axis**                | `string` axis      | `number`            |
+| **get_axis_raw**            | `string` axis      | `number`            |
+| **get_key**                 | `string` key_code  | `boolean`           |
+| **get_key_down**            | `string` key_code  | `boolean`           |
+| **get_mouse_button**        | `int` mouse_button | `boolean`           |
+| **get_mmouse_button_down**  | `int` mouse_button | `boolean`           |
+| **get_mmouse_button_up**    | `int` mouse_button | `boolean`           |
+| **any_key**                 |                    | `boolean`           |
+| **any_key_down**            |                    | `boolean`           |
+
+### Cursor
+
+カーソル
+
+`cursor`
+
+マウスカーソルのライブラリ。
+
+| **function**  | **arguments**   | **return values** |
+| ------------- | --------------- | ----------------- |
+| **set_state** | `boolean` state |                   |
+
+### Physics
+
+物理
+
+`physics`
+
+物理関係の情報を得るためのライブラリ。詳しくは[Useful Links](#useful-links)のUnity Scripting APIを参照してください。
+
+| **function**       | **arguments**                                             | **return values**             |
+| ------------------ | --------------------------------------------------------- | ----------------------------- |
+| **raycast**        | [`vector`](#vector) origin, [`vector`](#vector) direction | [`raycast hit`](#raycast-hit) |
+| **overlap_sphere** | [`vector`](#vector) origin, `number` radius               | [`collider`](#collider) array |
+| **gravity**        |                                                           | [`vector`](#vector)           |
+
+### Players
+
+プレイヤー
+
+`players`
+
+マルチプレイのセッションの情報を得るためのライブラリ。
+
+| **function** | **arguments** | **return values** |
+| ------------ | ------------- | ----------------- |
+| **count**    |               | `int`             |
+
+### Lines
+
+`lines`
+
+線を描画するライブラリ（ローカルのみで動きます）。
+
+| **function**          | **arguments** | **return values**                     |
+| --------------------- | ------------- | ------------------------------------- |
+| **new_line_renderer** |               | [`line renderer`](#line-renderer-wip) |
+
+### Screen
+
+画面
+
+`screen`
+
+ゲーム画面の大きさなどの情報を得るためのライブラリ。
+
+| **function**   | **arguments** | **return values** |
+| -------------- | ------------- | ----------------- |
+| **width**      |               | `number`          |
+| **height**     |               | `number`          |
+| **fullscreen** |               | `boolean`         |
+| **dpi**        |               | `number`          |
+
+### Chat
+
+チャット
+
+`chat`
+
+チャットメッセージを操作したり、書いたりするためのライブラリ。
+
+| **function**     | **arguments**                                             | **return values** |
+| ---------------- | --------------------------------------------------------- | ----------------- |
+| **add_listener** | _function_ (args: `string` sender, `string` text; `void`) |                   |
+| **set_visible**  | `boolean` state                                           |                   |
+| **write_local**  | `string` text                                             |                   |
+| **write_team**   | `string` text                                             |                   |
+| **write_global** | `string` text                                             |                   |
+| **clear**        |                                                           |                   |
+
+読んでくれてありがとう！
