@@ -230,6 +230,7 @@ Created by [machine](#machine) using `machine.get_machine_info(...)`.
 | **middle**                                                      | _function_ (no args; returns [`vector`](#vector))                                                         |
 | **name**                                                        | _function_ (no args; returns `string`)                                                                    |
 | **player_id**                                                   | _function_ (no args; returns `int`)                                                                       |
+| **player**                                                   | _function_ (no args; returns [`player info`](#player-info))                                                                       |
 | **position**                                                    | _function_ (no args; returns [`vector`](#vector))                                                         |
 | **rotation**                                                    | _function_ (no args; returns [`vector`](#vector))                                                         |
 | **velocity**                                                    | _function_ (no args; returns [`vector`](#vector))                                                         |
