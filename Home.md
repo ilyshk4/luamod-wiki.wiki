@@ -1,5 +1,9 @@
+# Other Languages
+[Japanese (日本語)](https://github.com/ilyshk4/luamod-wiki/wiki/Japanese-(%E6%97%A5%E6%9C%AC%E8%AA%9E))
+Thanks to _kudan_ for translation!
+
 # Lua Scripting Mod User Manual (EN)
-I've already noticed some mistakes, but i'll fix them tomorrow. Good night
+
 ## Introduction
 
 This mod provides the ability to create and run Lua scripts in game without any compilation process with multiplayer support allowing you to create much more complex machines. Scripts can only control local player machine; they do not affect the level or other players machines in any way.
