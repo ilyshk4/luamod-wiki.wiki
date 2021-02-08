@@ -352,8 +352,6 @@ Machine library for key emulation, steering and sliders controlling, machine inf
 | **new_key_emulator** | `string` key_code | [`key emulator`]())                    |
 | **get_refs_control** | `string` ref_key  | [`refs controller`](#refs-controller)) |
 | **get_machine_info** |                   | [`machine info`](#machine-info))       |
-| ~~**get_machine_info**~~ | ~~`string` nickname~~ | ~~[`machine info`](#machine-info))~~       |
-| ~~**get_machine_info**~~ | ~~`int` player_id~~   | ~~[`machine info`](#machine-info))~~       |
 
 ### Input
 
