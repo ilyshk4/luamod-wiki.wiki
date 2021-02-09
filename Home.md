@@ -5,6 +5,33 @@
 Thanks to [kudan](https://twitter.com/kudan_b) for the japanese translation!
 
 # Lua Scripting Mod User Manual (EN)
+  * [Introduction](#introduction)
+  * [Useful Links](#useful-links)
+  * [What exactly does mod do?](#what-exactly-does-mod-do-)
+  * [Quick Summary of the Mod](#quick-summary-of-the-mod)
+  * [Lua Tables](#lua-tables)
+    + [Rectangle](#rectangle)
+    + [Vector](#vector)
+    + [Key Emulator](#key-emulator)
+    + [Refs Controller](#refs-controller)
+    + [Block Info](#block-info)
+    + [Machine Info](#machine-info)
+    + [Raycast Hit](#raycast-hit)
+    + [Collider](#collider)
+    + [Line Renderer (WIP)](#line-renderer--wip-)
+    + [Player Info](#player-info)
+  * [Mod libraries](#mod-libraries)
+    + [Rectangle](#rectangle-1)
+    + [Graphical user interface](#graphical-user-interface)
+    + [Vector](#vector-1)
+    + [Machine](#machine)
+    + [Input](#input)
+    + [Cursor](#cursor)
+    + [Physics](#physics)
+    + [Players](#players)
+    + [Lines](#lines)
+    + [Screen](#screen)
+    + [Chat](#chat)
 
 ## Introduction
 
