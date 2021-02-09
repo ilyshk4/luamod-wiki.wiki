@@ -1,5 +1,34 @@
-## Mod Version: `1.1.2`
+## Mod Version: `1.1.3`
 # Lua Scripting Mod ユーザーマニュアル (JP)
+
+## Table Of Contents
+  * [導入](#--)
+  * [便利なリンク](#------)
+  * [このModでできること](#--mod------)
+  * [このModの概要](#--mod---)
+  * [Luaのテーブル](#lua-----)
+    + [Rectangle](#rectangle)
+    + [Vector](#vector)
+    + [Key Emulator](#key-emulator)
+    + [Refs Controller](#refs-controller)
+    + [Block Info](#block-info)
+    + [Machine Info](#machine-info)
+    + [Raycast Hit](#raycast-hit)
+    + [Collider](#collider)
+    + [Line Renderer (WIP)](#line-renderer--wip-)
+    + [Player Info](#player-info)
+  * [Mod libraries](#mod-libraries)
+    + [Rectangle](#rectangle-1)
+    + [Graphical user interface](#graphical-user-interface)
+    + [Vector](#vector-1)
+    + [Machine](#machine)
+    + [Input](#input)
+    + [Cursor](#cursor)
+    + [Physics](#physics)
+    + [Players](#players)
+    + [Lines](#lines)
+    + [Screen](#screen)
+    + [Chat](#chat)
 
 ## 導入
 
@@ -322,8 +351,7 @@ GUIライブラリは `UnityEngine.GUI` クラスをベースにしています�
 | **world_to_screen_point**                | [`vector`](#vector) world_position                                                                                 |  [`vector`](#vector)      |
 | **label**                                | [`rectangle`](#rectangle) position, `string` text                                                                  |                           |
 | **button**                               | [`rectangle`](#rectangle) position, `string` text                                                                  | `boolean`                 |
-| **toggle**                               | [`rectangle`](#rectangle) position, `boolean` value, `string` text                                                                  | `boolean`                 |
-| ~~`boolean`~~                 |
+| **toggle**                               | [`rectangle`](#rectangle) position, `boolean` value, `string` text                                                 | `boolean`                 |
 | **begin_group**                          | [`rectangle`](#rectangle) position                                                                                 |                           |
 | **begin_scroll_view**                    | [`rectangle`](#rectangle) position, [`vector`](#vector) scroll_position, [`rectangle`](#rectangle) view_rect       |                           |
 | **box**                                  | [`rectangle`](#rectangle) position, `string` text                                                                  |                           |
