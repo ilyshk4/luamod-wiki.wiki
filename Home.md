@@ -417,8 +417,8 @@ Library for handling direct input from keyboard, mouse, joysticks and other. See
 | **get_key**                 | `string` key_code  | `boolean`           |
 | **get_key_down**            | `string` key_code  | `boolean`           |
 | **get_mouse_button**        | `int` mouse_button | `boolean`           |
-| **get_mmouse_button_down**  | `int` mouse_button | `boolean`           |
-| **get_mmouse_button_up**    | `int` mouse_button | `boolean`           |
+| **get_mouse_button_down**  | `int` mouse_button | `boolean`           |
+| **get_mouse_button_up**    | `int` mouse_button | `boolean`           |
 | **any_key**                 |                    | `boolean`           |
 | **any_key_down**            |                    | `boolean`           |
 
