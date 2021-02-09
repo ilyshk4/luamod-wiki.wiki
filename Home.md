@@ -307,7 +307,7 @@ GUI library based on `UnityEngine.GUI` class except for some functions where arg
 | **world_to_screen_point**                | [`vector`](#vector) world_position                                                                                 |  [`vector`](#vector)      |
 | **label**                                | [`rectangle`](#rectangle) position, `string` text                                                                  |                           |
 | **button**                               | [`rectangle`](#rectangle) position, `string` text                                                                  | `boolean`                 |
-| ~~**toggle**~~                               | ~~[`rectangle`](#rectangle) position, `boolean` value, `string` text~~                                                                  | ~~`boolean`~~                 |
+| **toggle**                               | [`rectangle`](#rectangle) position, `boolean` value, `string` text                                                                  | `boolean`                 |
 | **begin_group**                          | [`rectangle`](#rectangle) position                                                                                 |                           |
 | **begin_scroll_view**                    | [`rectangle`](#rectangle) position, [`vector`](#vector) scroll_position, [`rectangle`](#rectangle) view_rect       |                           |
 | **box**                                  | [`rectangle`](#rectangle) position, `string` text                                                                  |                           |
