@@ -5,6 +5,8 @@
 Thanks to [kudan](https://twitter.com/kudan_b) for the japanese translation!
 
 # Lua Scripting Mod User Manual (EN)
+
+## Table Of Contents
   * [Introduction](#introduction)
   * [Useful Links](#useful-links)
   * [What exactly does mod do?](#what-exactly-does-mod-do-)
