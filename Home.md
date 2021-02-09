@@ -1,4 +1,4 @@
-## Mod Version: `1.1.2`
+## Mod Version: `1.1.3`
 # Other Languages
 [Japanese (日本語)](https://github.com/ilyshk4/luamod-wiki/wiki/Japanese-(%E6%97%A5%E6%9C%AC%E8%AA%9E))
 
@@ -304,6 +304,7 @@ GUI library based on `UnityEngine.GUI` class except for some functions where arg
 
 | **function**                             | **arguments**                                                                                                      | **return values**         |
 | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | ------------------------- |
+| **world_to_screen_point**                | [`vector`](#vector) world_position                                                                                 |  [`vector`](#vector)      |
 | **label**                                | [`rectangle`](#rectangle) position, `string` text                                                                  |                           |
 | **button**                               | [`rectangle`](#rectangle) position, `string` text                                                                  | `boolean`                 |
 | ~~**toggle**~~                               | ~~[`rectangle`](#rectangle) position, `boolean` value, `string` text~~                                                                  | ~~`boolean`~~                 |
