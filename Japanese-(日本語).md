@@ -1,4 +1,4 @@
-## Mod Version: `1.1.3`
+## Mod Version: `1.1.4`
 # Lua Scripting Mod ユーザーマニュアル (JP)
 
 ## Table Of Contents
@@ -388,7 +388,7 @@ Vector4ライブラリは `UnityEngine.Vector4`をベースにしています。
 
 | **function**       | **arguments**                                                                              | **return values**                       |
 | ------------------ | ------------------------------------------------------------------------------------------ | --------------------------------------- |
-| **new**            | `number` x _(optional)_, `number` y _(optional)_, `number` z _(optional)_, `number` w _(optional)_ | [`vector`](#vector)                     |
+| **new**            | `number` w _(optional)_, `number` y _(optional)_, `number` z _(optional)_, `number` w _(optional)_ | [`vector`](#vector)                     |
 | **distance**       | [`vector`](#vector) a, [`vector`](#vector) b                                               | `number`                                |
 | **dot**            | [`vector`](#vector) a, [`vector`](#vector) b                                               | `number`                                |
 | **lerp**           | [`vector`](#vector) a, [`vector`](#vector) b, `number` t                                   | [`vector`](#vector)                     |
@@ -398,7 +398,7 @@ Vector4ライブラリは `UnityEngine.Vector4`をベースにしています。
 | **min**            | [`vector`](#vector) lhs, [`vector`](#vector) rhs                                           | [`vector`](#vector)                     |
 | **move_towards**   | [`vector`](#vector) current, [`vector`](#vector) target, `number` max_distance_delta       | [`vector`](#vector)                     |
 | **normalize**      | [`vector`](#vector) a                                                                      | [`vector`](#vector)                     |
-| **project**        | [`vector`](#vector) a, [`vector`](#vector) b                                               | [`vector`](#vector) |
+| **project**        | [`vector`](#vector) a, [`vector`](#vector) b                                               | [`vector`](#vector)|
 | **scale**          | [`vector`](#vector) a, [`vector`](#vector) b                                               | [`vector`](#vector)                     |
 | **add**            | [`vector`](#vector) a, [`vector`](#vector) b                                               | [`vector`](#vector)                     |
 | **subtract**       | [`vector`](#vector) a, [`vector`](#vector) b                                               | [`vector`](#vector)                     |
@@ -406,7 +406,11 @@ Vector4ライブラリは `UnityEngine.Vector4`をベースにしています。
 | **multiply**       | [`vector`](#vector) a, `number` b                                                          | [`vector`](#vector)                     |
 | **equals**         | [`vector`](#vector) a, [`vector`](#vector) b                                               | `boolean`                               |
 | **look_rotation**  | [`vector`](#vector) a                                                                      | [`vector`](#vector)                     |
-
+| **angle**  | [`vector`](#vector) from, [`vector`](#vector) to                                                                      | `number`                     |
+| **clamp_magnitude**  | [`vector`](#vector) a, `number` max_length                                                                      | [`vector`](#vector)                     |
+| **cross**  | [`vector`](#vector) a, [`vector`](#vector) b                                                                      | [`vector`](#vector)                     |
+| **project_on_plane**  | [`vector`](#vector) point, [`vector`](#vector) normal                                                                      | [`vector`](#vector)                     |
+| **reflect**  | [`vector`](#vector) in_direction, [`vector`](#vector) in_normal                                                                      | [`vector`](#vector)                     |
 ### Machine
 
 マシン
