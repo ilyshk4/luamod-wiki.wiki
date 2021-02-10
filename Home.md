@@ -1,4 +1,4 @@
-## Mod Version: `1.1.3`
+## Mod Version: `1.1.4`
 # Other Languages
 [Japanese (日本語)](https://github.com/ilyshk4/luamod-wiki/wiki/Japanese-(%E6%97%A5%E6%9C%AC%E8%AA%9E))
 
@@ -388,6 +388,13 @@ Basic Vector4 library based on `UnityEngine.Vector4`. See Unity Scripting API ab
 | **negative**       | [`vector`](#vector) a                                                                      | [`vector`](#vector)                     |
 | **multiply**       | [`vector`](#vector) a, `number` b                                                          | [`vector`](#vector)                     |
 | **equals**         | [`vector`](#vector) a, [`vector`](#vector) b                                               | `boolean`                               |
+| **look_rotation**  | [`vector`](#vector) a                                                                      | [`vector`](#vector)                     |
+| **angle**  | [`vector`](#vector) from, [`vector`](#vector) to                                                                      | `number`                     |
+| **clamp_magnitude**  | [`vector`](#vector) a, `number` max_length                                                                      | [`vector`](#vector)                     |
+| **cross**  | [`vector`](#vector) a, [`vector`](#vector) b                                                                      | [`vector`](#vector)                     |
+| **project_on_plane**  | [`vector`](#vector) point, [`vector`](#vector) normal                                                                      | [`vector`](#vector)                     |
+| **reflect**  | [`vector`](#vector) in_direction, [`vector`](#vector) in_normal                                                                      | [`vector`](#vector)                     |
+| **look_rotation**  | [`vector`](#vector) a                                                                      | [`vector`](#vector)                     |
 | **look_rotation**  | [`vector`](#vector) a                                                                      | [`vector`](#vector)                     |
 
 ### Machine
