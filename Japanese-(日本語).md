@@ -1,4 +1,4 @@
-## Mod Version: `1.1.4`
+## Mod Version: `1.1.5`
 # Lua Scripting Mod ユーザーマニュアル (JP)
 
 ## Table Of Contents
@@ -9,6 +9,7 @@
   * [Luaのテーブル](#lua-----)
     + [Rectangle](#rectangle)
     + [Vector](#vector)
+	+ [Quaternion](#quaternion)
     + [Key Emulator](#key-emulator)
     + [Refs Controller](#refs-controller)
     + [Block Info](#block-info)
@@ -21,6 +22,7 @@
     + [Rectangle](#rectangle-1)
     + [Graphical user interface](#graphical-user-interface)
     + [Vector](#vector-1)
+	+ [Quaternion](#quaternion-1)
     + [Machine](#machine)
     + [Input](#input)
     + [Cursor](#cursor)
@@ -42,6 +44,7 @@
 - [Unity – Manual: Order of execution for event functions.](https://docs.unity3d.com/Manual/ExecutionOrder.html)
 - [UnityEngine.GUI.](https://docs.unity3d.com/ru/current/ScriptReference/GUI.html)
 - [Unity – Scripting API: Vector4.](https://docs.unity3d.com/ScriptReference/Vector4.html)
+- [Unity – Scripting API: Quaternion.](https://docs.unity3d.com/ScriptReference/Quaternion.html)
 - [Unity – Scripting API: Rect.](https://docs.unity3d.com/ScriptReference/Rect.html)
 - [Unity – Scripting API: Input.](https://docs.unity3d.com/ScriptReference/Input.html)
 - [Unity – Scripting API: Physics.](https://docs.unity3d.com/ScriptReference/Physics.html)
@@ -380,37 +383,62 @@ GUIライブラリは `UnityEngine.GUI` クラスをベースにしています�
 
 ### Vector
 
-ベクトル
-
 `vector`
 
-Vector4ライブラリは `UnityEngine.Vector4`をベースにしています。 詳しくは[Useful Links](#useful-links)のUnity Scripting APIを参照してください。
+Basic Vector4 library based on `UnityEngine.Vector4`. See Unity Scripting API about Vector4 in [Useful Links](#useful-links).
 
-| **function**       | **arguments**                                                                              | **return values**                       |
-| ------------------ | ------------------------------------------------------------------------------------------ | --------------------------------------- |
-| **new**            | `number` w _(optional)_, `number` y _(optional)_, `number` z _(optional)_, `number` w _(optional)_ | [`vector`](#vector)                     |
-| **distance**       | [`vector`](#vector) a, [`vector`](#vector) b                                               | `number`                                |
-| **dot**            | [`vector`](#vector) a, [`vector`](#vector) b                                               | `number`                                |
-| **lerp**           | [`vector`](#vector) a, [`vector`](#vector) b, `number` t                                   | [`vector`](#vector)                     |
-| **lerp_unclamped** | [`vector`](#vector) a, [`vector`](#vector) b, `number` t                                   | [`vector`](#vector)                     |
-| **magnitude**      | [`vector`](#vector) a                                                                      | `number`                                |
-| **max**            | [`vector`](#vector) lhs, [`vector`](#vector) rhs                                           | [`vector`](#vector)                     |
-| **min**            | [`vector`](#vector) lhs, [`vector`](#vector) rhs                                           | [`vector`](#vector)                     |
-| **move_towards**   | [`vector`](#vector) current, [`vector`](#vector) target, `number` max_distance_delta       | [`vector`](#vector)                     |
-| **normalize**      | [`vector`](#vector) a                                                                      | [`vector`](#vector)                     |
-| **project**        | [`vector`](#vector) a, [`vector`](#vector) b                                               | [`vector`](#vector)|
-| **scale**          | [`vector`](#vector) a, [`vector`](#vector) b                                               | [`vector`](#vector)                     |
-| **add**            | [`vector`](#vector) a, [`vector`](#vector) b                                               | [`vector`](#vector)                     |
-| **subtract**       | [`vector`](#vector) a, [`vector`](#vector) b                                               | [`vector`](#vector)                     |
-| **negative**       | [`vector`](#vector) a                                                                      | [`vector`](#vector)                     |
-| **multiply**       | [`vector`](#vector) a, `number` b                                                          | [`vector`](#vector)                     |
-| **equals**         | [`vector`](#vector) a, [`vector`](#vector) b                                               | `boolean`                               |
-| **look_rotation**  | [`vector`](#vector) a                                                                      | [`vector`](#vector)                     |
-| **angle**  | [`vector`](#vector) from, [`vector`](#vector) to                                                                      | `number`                     |
-| **clamp_magnitude**  | [`vector`](#vector) a, `number` max_length                                                                      | [`vector`](#vector)                     |
-| **cross**  | [`vector`](#vector) a, [`vector`](#vector) b                                                                      | [`vector`](#vector)                     |
-| **project_on_plane**  | [`vector`](#vector) point, [`vector`](#vector) normal                                                                      | [`vector`](#vector)                     |
-| **reflect**  | [`vector`](#vector) in_direction, [`vector`](#vector) in_normal                                                                      | [`vector`](#vector)                     |
+| **function**         | **arguments**                                                                                      | **return values**   |
+| -------------------- | -------------------------------------------------------------------------------------------------- | ------------------- |
+| **new**              | `number` w _(optional)_, `number` y _(optional)_, `number` z _(optional)_, `number` w _(optional)_ | [`vector`](#vector) |
+| **distance**         | [`vector`](#vector) a, [`vector`](#vector) b                                                       | `number`            |
+| **dot**              | [`vector`](#vector) a, [`vector`](#vector) b                                                       | `number`            |
+| **lerp**             | [`vector`](#vector) a, [`vector`](#vector) b, `number` t                                           | [`vector`](#vector) |
+| **lerp_unclamped**   | [`vector`](#vector) a, [`vector`](#vector) b, `number` t                                           | [`vector`](#vector) |
+| **magnitude**        | [`vector`](#vector) a                                                                              | `number`            |
+| **max**              | [`vector`](#vector) lhs, [`vector`](#vector) rhs                                                   | [`vector`](#vector) |
+| **min**              | [`vector`](#vector) lhs, [`vector`](#vector) rhs                                                   | [`vector`](#vector) |
+| **move_towards**     | [`vector`](#vector) current, [`vector`](#vector) target, `number` max_distance_delta               | [`vector`](#vector) |
+| **normalize**        | [`vector`](#vector) a                                                                              | [`vector`](#vector) |
+| **project**          | [`vector`](#vector) a, [`vector`](#vector) b                                                       | [`vector`](#vector) |
+| **scale**            | [`vector`](#vector) a, [`vector`](#vector) b                                                       | [`vector`](#vector) |
+| **add**              | [`vector`](#vector) a, [`vector`](#vector) b                                                       | [`vector`](#vector) |
+| **subtract**         | [`vector`](#vector) a, [`vector`](#vector) b                                                       | [`vector`](#vector) |
+| **negative**         | [`vector`](#vector) a                                                                              | [`vector`](#vector) |
+| **multiply**         | [`vector`](#vector) a, `number` b                                                                  | [`vector`](#vector) |
+| **equals**           | [`vector`](#vector) a, [`vector`](#vector) b                                                       | `boolean`           |
+| **angle**            | [`vector`](#vector) from, [`vector`](#vector) to                                                   | `number`            |
+| **clamp_magnitude**  | [`vector`](#vector) a, `number` max_length                                                         | [`vector`](#vector) |
+| **cross**            | [`vector`](#vector) a, [`vector`](#vector) b                                                       | [`vector`](#vector) |
+| **project_on_plane** | [`vector`](#vector) point, [`vector`](#vector) normal                                              | [`vector`](#vector) |
+| **reflect**          | [`vector`](#vector) in_direction, [`vector`](#vector) in_normal                                    | [`vector`](#vector) |
+
+### Quaternion
+
+`quaternion`
+
+Basic Quaternion library based on `UnityEngine.Quaternion`. See Unity Scripting API about Quaternion in [Useful Links](#useful-links).
+
+| **function** | **arguments** | **return values** |
+| ---------------------- | -------------------------------------------------------------------------------------------------- | --------------------------- |
+| **euler** | `number` w _(optional)_, `number` y _(optional)_, `number` z _(optional)_| [`quaternion`](#quaternion) |
+| **euler** | [`vector`](#vector) vector | [`quaternion`](#quaternion) |
+| **angle** | [`quaternion`](#quaternion) a, [`quaternion`](#quaternion) b | `number` |
+| **angle_axis** | `number` angle, [`vector`](#vector) axis | [`quaternion`](#quaternion) |
+| **dot** | [`quaternion`](#quaternion) a, [`quaternion`](#quaternion) b | `number` |
+| **from_to_rotation** | [`vector`](#vector) from_rotation, [`vector`](#vector) to_direction | [`quaternion`](#quaternion) |
+| **inverse** | [`quaternion`](#quaternion) a | [`quaternion`](#quaternion) |
+| **lerp** | [`quaternion`](#quaternion) a, [`quaternion`](#quaternion) b, `number` t | [`quaternion`](#quaternion) |
+| **lerp_unclamped** | [`quaternion`](#quaternion) a, [`quaternion`](#quaternion) b, `number` t | [`quaternion`](#quaternion) |
+| **slerp** | [`quaternion`](#quaternion) a, [`quaternion`](#quaternion) b, `number` t | [`quaternion`](#quaternion) |
+| **slerp_unclamped** | [`quaternion`](#quaternion) a, [`quaternion`](#quaternion) b, `number` t | [`quaternion`](#quaternion) |
+| **look_rotation** | [`vector`](#vector) forward, [`vector`](#vector) upwards | [`quaternion`](#quaternion) |
+| **rotate_towards** | [`quaternion`](#quaternion) from, [`quaternion`](#quaternion) to, `number` max_degrees_delta | [`quaternion`](#quaternion) |
+| **multiply** | [`quaternion`](#quaternion) a, [`quaternion`](#quaternion) b | [`quaternion`](#quaternion) |
+| **multiply_on_vector** | [`quaternion`](#quaternion) a, [`vector`](#vector) b | [`vector`](#vector) |
+| **equals** | [`quaternion`](#quaternion) a, [`quaternion`](#quaternion) b | `boolean` |
+
+
+
 ### Machine
 
 マシン
