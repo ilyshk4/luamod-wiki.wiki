@@ -1,39 +1,42 @@
-## Mod Version: `1.1.4`
+## Mod Version: `1.1.5` NOW UPDATING!!!
+
 # Other Languages
-[Japanese (日本語)](https://github.com/ilyshk4/luamod-wiki/wiki/Japanese-(%E6%97%A5%E6%9C%AC%E8%AA%9E))
+
+[Japanese (日本語)](<https://github.com/ilyshk4/luamod-wiki/wiki/Japanese-(%E6%97%A5%E6%9C%AC%E8%AA%9E)>)
 
 Thanks to [kudan](https://twitter.com/kudan_b) for the japanese translation!
 
 # Lua Scripting Mod User Manual (EN)
 
 ## Table Of Contents
-  * [Introduction](#introduction)
-  * [Useful Links](#useful-links)
-  * [What exactly does mod do?](#what-exactly-does-mod-do-)
-  * [Quick Summary of the Mod](#quick-summary-of-the-mod)
-  * [Lua Tables](#lua-tables)
-    + [Rectangle](#rectangle)
-    + [Vector](#vector)
-    + [Key Emulator](#key-emulator)
-    + [Refs Controller](#refs-controller)
-    + [Block Info](#block-info)
-    + [Machine Info](#machine-info)
-    + [Raycast Hit](#raycast-hit)
-    + [Collider](#collider)
-    + [Line Renderer (WIP)](#line-renderer--wip-)
-    + [Player Info](#player-info)
-  * [Mod libraries](#mod-libraries)
-    + [Rectangle](#rectangle-1)
-    + [Graphical user interface](#graphical-user-interface)
-    + [Vector](#vector-1)
-    + [Machine](#machine)
-    + [Input](#input)
-    + [Cursor](#cursor)
-    + [Physics](#physics)
-    + [Players](#players)
-    + [Lines](#lines)
-    + [Screen](#screen)
-    + [Chat](#chat)
+
+- [Introduction](#introduction)
+- [Useful Links](#useful-links)
+- [What exactly does mod do?](#what-exactly-does-mod-do-)
+- [Quick Summary of the Mod](#quick-summary-of-the-mod)
+- [Lua Tables](#lua-tables)
+  - [Rectangle](#rectangle)
+  - [Vector](#vector)
+  - [Key Emulator](#key-emulator)
+  - [Refs Controller](#refs-controller)
+  - [Block Info](#block-info)
+  - [Machine Info](#machine-info)
+  - [Raycast Hit](#raycast-hit)
+  - [Collider](#collider)
+  - [Line Renderer (WIP)](#line-renderer--wip-)
+  - [Player Info](#player-info)
+- [Mod libraries](#mod-libraries)
+  - [Rectangle](#rectangle-1)
+  - [Graphical user interface](#graphical-user-interface)
+  - [Vector](#vector-1)
+  - [Machine](#machine)
+  - [Input](#input)
+  - [Cursor](#cursor)
+  - [Physics](#physics)
+  - [Players](#players)
+  - [Lines](#lines)
+  - [Screen](#screen)
+  - [Chat](#chat)
 
 ## Introduction
 
@@ -47,6 +50,7 @@ Big thanks to the authors of [UniLua](https://github.com/xebecnan/UniLua).
 - [Unity – Manual: Order of execution for event functions.](https://docs.unity3d.com/Manual/ExecutionOrder.html)
 - [UnityEngine.GUI.](https://docs.unity3d.com/ru/current/ScriptReference/GUI.html)
 - [Unity – Scripting API: Vector4.](https://docs.unity3d.com/ScriptReference/Vector4.html)
+- [Unity – Scripting API: Quaternion.](https://docs.unity3d.com/ScriptReference/Quaternion.html)
 - [Unity – Scripting API: Rect.](https://docs.unity3d.com/ScriptReference/Rect.html)
 - [Unity – Scripting API: Input.](https://docs.unity3d.com/ScriptReference/Input.html)
 - [Unity – Scripting API: Physics.](https://docs.unity3d.com/ScriptReference/Physics.html)
@@ -192,6 +196,17 @@ Created by [vector library](#vector-1) using `vector.new(...)`
 | **z**     | `number` |
 | **w**     | `number` |
 
+### Quaternion
+
+Created by [quaternion library](#quaternion-1) using `quaternion.euler(...)`
+
+| **field** | **type** |
+| --------- | -------- |
+| **x**     | `number` |
+| **y**     | `number` |
+| **z**     | `number` |
+| **w**     | `number` |
+
 ### Key Emulator
 
 Created by [machine](#machine) library using `machine.new_key_emulator(...)`.
@@ -242,28 +257,29 @@ Created by [machine info](#machine-info) using `machine_info.get_block_info(...)
 
 Created by [machine](#machine) using `machine.get_machine_info(...)`.
 
-| **field**                                                       | **type**                                                                                                  |
-| --------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| **get_block_info** _(local machine only)_                       | _function_ (args: `string` ref_key, `int` index_of_all _(optional)_; returns [`block info`](#block-info)) |
-| **get_block_info** _(both local and another player\`s machine)_ | _function_ (args: `int` build_index; returns [`block info`](#block-info))                    |
-| **block_count**                                                 | _function_ (no args; returns `int`)                                                                       |
-| **cluster_count**                                               | _function_ (no args; returns `int`)                                                                       |
-| **center**                                                      | _function_ (no args; returns [`vector`](#vector))                                                         |
-| **mass**                                                        | _function_ (no args; returns `number`)                                                                    |
-| **middle**                                                      | _function_ (no args; returns [`vector`](#vector))                                                         |
-| **name**                                                        | _function_ (no args; returns `string`)                                                                    |
-| **player_id**                                                   | _function_ (no args; returns `int`)                                                                       |
-| **player**                                                   | _function_ (no args; returns [`player info`](#player-info))                                                                       |
-| **position**                                                    | _function_ (no args; returns [`vector`](#vector))                                                         |
-| **rotation**                                                    | _function_ (no args; returns [`vector`](#vector))                                                         |
-| **velocity**                                                    | _function_ (no args; returns [`vector`](#vector))                                                         |
-| **angular_velocity**                                            | _function_ (no args; returns [`vector`](#vector))                                                         |
-| **size**                                                        | _function_ (no args; returns [`vector`](#vector))                                                         |
-| **unbreakable**                                                 | _function_ (no args; returns `boolean`)                                                                   |
-| **infinite_ammo**                                               | _function_ (no args; returns `boolean`)                                                                   |
-| **is_dragging_blocks**                                          | _function_ (no args; returns `boolean`)                                                                   |
-| **team**                                                        | _function_ (no args; returns `int`)                                                                       |
-| **is_simulating**                                                        | _function_ (no args; returns `boolean`)                                                                       |
+| **field**                                                       | **type**                                                                                                   |
+| --------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| **get_block_info** _(local machine only)_                       | _function_ (args: `string` ref*key, `int` index_of_all *(optional)\_; returns [`block info`](#block-info)) |
+| **get_block_info** _(both local and another player\`s machine)_ | _function_ (args: `int` build_index; returns [`block info`](#block-info))                                  |
+| **block_count**                                                 | _function_ (no args; returns `int`)                                                                        |
+| **cluster_count**                                               | _function_ (no args; returns `int`)                                                                        |
+| **center**                                                      | _function_ (no args; returns [`vector`](#vector))                                                          |
+| **mass**                                                        | _function_ (no args; returns `number`)                                                                     |
+| **middle**                                                      | _function_ (no args; returns [`vector`](#vector))                                                          |
+| **name**                                                        | _function_ (no args; returns `string`)                                                                     |
+| **player_id**                                                   | _function_ (no args; returns `int`)                                                                        |
+| **player**                                                      | _function_ (no args; returns [`player info`](#player-info))                                                |
+| **position**                                                    | _function_ (no args; returns [`vector`](#vector))                                                          |
+| **rotation**                                                    | _function_ (no args; returns [`vector`](#vector))                                                          |
+| **velocity**                                                    | _function_ (no args; returns [`vector`](#vector))                                                          |
+| **angular_velocity**                                            | _function_ (no args; returns [`vector`](#vector))                                                          |
+| **size**                                                        | _function_ (no args; returns [`vector`](#vector))                                                          |
+| **unbreakable**                                                 | _function_ (no args; returns `boolean`)                                                                    |
+| **infinite_ammo**                                               | _function_ (no args; returns `boolean`)                                                                    |
+| **is_dragging_blocks**                                          | _function_ (no args; returns `boolean`)                                                                    |
+| **team**                                                        | _function_ (no args; returns `int`)                                                                        |
+| **is_simulating**                                               | _function_ (no args; returns `boolean`)                                                                    |
+
 ### Raycast Hit
 
 Created by [physics](#physics) using `physics.raycast(...)`.
@@ -299,16 +315,16 @@ Created by [lines](#lines) library using `lines.new_line_renderer()`.
 
 Created by [players](#players) library using `players.get(...)` and other.
 
-| **field**      | **type**                                                                |
-| -------------- | ----------------------------------------------------------------------- |
-| **in_local_sim** | _function_ (no args; returns `boolean`) |
-| **is_host** | _function_ (no args; `boolean`) |
-| **is_local_player** | _function_ (no args; returns `boolean`) |
-| **is_spectator** | _function_ (no args; returns `boolean`) |
-| **is_simulating** | _function_ (no args; returns `boolean`) |
-| **name** | _function_ (no args; returns `string`) |
-| **id** | _function_ (no args; returns `int`) |
-| **team** | _function_ (no args; returns `id`) |
+| **field**            | **type**                                                      |
+| -------------------- | ------------------------------------------------------------- |
+| **in_local_sim**     | _function_ (no args; returns `boolean`)                       |
+| **is_host**          | _function_ (no args; `boolean`)                               |
+| **is_local_player**  | _function_ (no args; returns `boolean`)                       |
+| **is_spectator**     | _function_ (no args; returns `boolean`)                       |
+| **is_simulating**    | _function_ (no args; returns `boolean`)                       |
+| **name**             | _function_ (no args; returns `string`)                        |
+| **id**               | _function_ (no args; returns `int`)                           |
+| **team**             | _function_ (no args; returns `id`)                            |
 | **get_machine_info** | _function_ (no args; returns [`machine info`](#machine-info)) |
 
 ## Mod libraries
@@ -331,37 +347,37 @@ Used by GUI library.
 
 GUI library based on `UnityEngine.GUI` class except for some functions where arguments were changed. See Unity Scripting API about GUI in [Useful Links](#useful-links).
 
-| **function**                             | **arguments**                                                                                                      | **return values**         |
-| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | ------------------------- |
-| **world_to_screen_point**                | [`vector`](#vector) world_position                                                                                 |  [`vector`](#vector)      |
-| **label**                                | [`rectangle`](#rectangle) position, `string` text                                                                  |                           |
-| **button**                               | [`rectangle`](#rectangle) position, `string` text                                                                  | `boolean`                 |
-| **toggle**                               | [`rectangle`](#rectangle) position, `boolean` value, `string` text                                                                  | `boolean`                 |
-| **begin_group**                          | [`rectangle`](#rectangle) position                                                                                 |                           |
-| **begin_scroll_view**                    | [`rectangle`](#rectangle) position, [`vector`](#vector) scroll_position, [`rectangle`](#rectangle) view_rect       |                           |
-| **box**                                  | [`rectangle`](#rectangle) position, `string` text                                                                  |                           |
-| **bring_window_to_front**                | `int` window_id                                                                                                    |                           |
-| **bring_window_to_back**                 | `int` window_id                                                                                                    |                           |
-| **drag_window**                          |                                                                                                                    |                           |
-| **end_group**                            |                                                                                                                    |                           |
-| **end_scroll_view**                      |                                                                                                                    |                           |
-| **focus_control**                        | `string` name                                                                                                      |                           |
-| **focus_window**                         | `string` name                                                                                                      |                           |
-| **get_name_of_focused_control**          |                                                                                                                    | `string`                  |
-| **horizontal_scrollbar**                 | [`rectangle`](#rectangle) position, `number` value, `number` size, `number` left_value, `number` right_value       | `number`                  |
-| **horizontal_slider**                    | [`rectangle`](#rectangle) position, `number` value, `number` left_value, `number` right_value                      | `number`                  |
-| **modal_window** _(arguments were changed)_ | `int` id, [`rectangle`](#rectangle) client_rect, `string` text, _function_ (args: `int` window_id; `void`)         | [`rectangle`](#rectangle) |
-| **password_field**                       | [`rectangle`](#rectangle) position, `string` password, `char` mask                                                 | `string`                  |
-| **repeat_button**                        | [`rectangle`](#rectangle) position, `string` text                                                                  | `boolean`                 |
-| **scroll_to**                            | [`rectangle`](#rectangle) position                                                                                 |                           |
-| **selection_grid**                       | [`rectangle`](#rectangle) position, `int` selected, `string` array texts, `int` x_count                           | `int`                     |
-| **set_next_control_name**                | `string` name                                                                                                      |                           |
-| **text_area**                            | [`rectangle`](#rectangle) position, `string` text                                                                  | `string`                  |
-| **text_field**                           | [`rectangle`](#rectangle) position, `string` text                                                                  | `string`                  |
-| **unfocus_window**                       |                                                                                                                    |                           |
-| **vertical_scrollbar**                   | [`rectangle`](#rectangle) position, `number` value, `number` size, `number` top_value, `number` buttom_value       | `number`                  |
-| **vertical_slider**                      | [`rectangle`](#rectangle) position, `number` value, `number` top_value, `number` buttom_value                      | `number`                  |
-| **window** _(arguments are changed)_       | `int` window_id, [`rectangle`](#rectangle) client_rect, `string` title, _function_ (args: `int` window_id; `void`) | [`rectangle`](#rectangle) |
+| **function**                                | **arguments**                                                                                                       | **return values**         |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | ------------------------- |
+| **world_to_screen_point**                   | [`vector`](#vector) world_position                                                                                  | [`vector`](#vector)       |
+| **label**                                   | [`rectangle`](#rectangle) position, `string` text                                                                   |                           |
+| **button**                                  | [`rectangle`](#rectangle) position, `string` text                                                                   | `boolean`                 |
+| **toggle**                                  | [`rectangle`](#rectangle) position, `boolean` value, `string` text                                                  | `boolean`                 |
+| **begin_group**                             | [`rectangle`](#rectangle) position                                                                                  |                           |
+| **begin_scroll_view**                       | [`rectangle`](#rectangle) position, [`vector`](#vector) scroll_position, [`rectangle`](#rectangle) view_rect        |                           |
+| **box**                                     | [`rectangle`](#rectangle) position, `string` text                                                                   |                           |
+| **bring_window_to_front**                   | `int` window_id                                                                                                     |                           |
+| **bring_window_to_back**                    | `int` window_id                                                                                                     |                           |
+| **drag_window**                             |                                                                                                                     |                           |
+| **end_group**                               |                                                                                                                     |                           |
+| **end_scroll_view**                         |                                                                                                                     |                           |
+| **focus_control**                           | `string` name                                                                                                       |                           |
+| **focus_window**                            | `string` name                                                                                                       |                           |
+| **get_name_of_focused_control**             |                                                                                                                     | `string`                  |
+| **horizontal_scrollbar**                    | [`rectangle`](#rectangle) position, `number` value, `number` size, `number` left_value, `number` right_value        | `number`                  |
+| **horizontal_slider**                       | [`rectangle`](#rectangle) position, `number` value, `number` left_value, `number` right_value                       | `number`                  |
+| **modal_window** _(arguments were changed)_ | `int` id, [`rectangle`](#rectangle) client*rect, `string` text, \_function* (args: `int` window_id; `void`)         | [`rectangle`](#rectangle) |
+| **password_field**                          | [`rectangle`](#rectangle) position, `string` password, `char` mask                                                  | `string`                  |
+| **repeat_button**                           | [`rectangle`](#rectangle) position, `string` text                                                                   | `boolean`                 |
+| **scroll_to**                               | [`rectangle`](#rectangle) position                                                                                  |                           |
+| **selection_grid**                          | [`rectangle`](#rectangle) position, `int` selected, `string` array texts, `int` x_count                             | `int`                     |
+| **set_next_control_name**                   | `string` name                                                                                                       |                           |
+| **text_area**                               | [`rectangle`](#rectangle) position, `string` text                                                                   | `string`                  |
+| **text_field**                              | [`rectangle`](#rectangle) position, `string` text                                                                   | `string`                  |
+| **unfocus_window**                          |                                                                                                                     |                           |
+| **vertical_scrollbar**                      | [`rectangle`](#rectangle) position, `number` value, `number` size, `number` top_value, `number` buttom_value        | `number`                  |
+| **vertical_slider**                         | [`rectangle`](#rectangle) position, `number` value, `number` top_value, `number` buttom_value                       | `number`                  |
+| **window** _(arguments are changed)_        | `int` window*id, [`rectangle`](#rectangle) client_rect, `string` title, \_function* (args: `int` window_id; `void`) | [`rectangle`](#rectangle) |
 
 ### Vector
 
@@ -369,31 +385,54 @@ GUI library based on `UnityEngine.GUI` class except for some functions where arg
 
 Basic Vector4 library based on `UnityEngine.Vector4`. See Unity Scripting API about Vector4 in [Useful Links](#useful-links).
 
-| **function**       | **arguments**                                                                              | **return values**                       |
-| ------------------ | ------------------------------------------------------------------------------------------ | --------------------------------------- |
-| **new**            | `number` w _(optional)_, `number` y _(optional)_, `number` z _(optional)_, `number` w _(optional)_ | [`vector`](#vector)                     |
-| **distance**       | [`vector`](#vector) a, [`vector`](#vector) b                                               | `number`                                |
-| **dot**            | [`vector`](#vector) a, [`vector`](#vector) b                                               | `number`                                |
-| **lerp**           | [`vector`](#vector) a, [`vector`](#vector) b, `number` t                                   | [`vector`](#vector)                     |
-| **lerp_unclamped** | [`vector`](#vector) a, [`vector`](#vector) b, `number` t                                   | [`vector`](#vector)                     |
-| **magnitude**      | [`vector`](#vector) a                                                                      | `number`                                |
-| **max**            | [`vector`](#vector) lhs, [`vector`](#vector) rhs                                           | [`vector`](#vector)                     |
-| **min**            | [`vector`](#vector) lhs, [`vector`](#vector) rhs                                           | [`vector`](#vector)                     |
-| **move_towards**   | [`vector`](#vector) current, [`vector`](#vector) target, `number` max_distance_delta       | [`vector`](#vector)                     |
-| **normalize**      | [`vector`](#vector) a                                                                      | [`vector`](#vector)                     |
-| **project**        | [`vector`](#vector) a, [`vector`](#vector) b                                               | [`vector`](#vector)|
-| **scale**          | [`vector`](#vector) a, [`vector`](#vector) b                                               | [`vector`](#vector)                     |
-| **add**            | [`vector`](#vector) a, [`vector`](#vector) b                                               | [`vector`](#vector)                     |
-| **subtract**       | [`vector`](#vector) a, [`vector`](#vector) b                                               | [`vector`](#vector)                     |
-| **negative**       | [`vector`](#vector) a                                                                      | [`vector`](#vector)                     |
-| **multiply**       | [`vector`](#vector) a, `number` b                                                          | [`vector`](#vector)                     |
-| **equals**         | [`vector`](#vector) a, [`vector`](#vector) b                                               | `boolean`                               |
-| **look_rotation**  | [`vector`](#vector) a                                                                      | [`vector`](#vector)                     |
-| **angle**  | [`vector`](#vector) from, [`vector`](#vector) to                                                                      | `number`                     |
-| **clamp_magnitude**  | [`vector`](#vector) a, `number` max_length                                                                      | [`vector`](#vector)                     |
-| **cross**  | [`vector`](#vector) a, [`vector`](#vector) b                                                                      | [`vector`](#vector)                     |
-| **project_on_plane**  | [`vector`](#vector) point, [`vector`](#vector) normal                                                                      | [`vector`](#vector)                     |
-| **reflect**  | [`vector`](#vector) in_direction, [`vector`](#vector) in_normal                                                                      | [`vector`](#vector)                     |
+| **function**         | **arguments**                                                                                      | **return values**   |
+| -------------------- | -------------------------------------------------------------------------------------------------- | ------------------- |
+| **new**              | `number` w _(optional)_, `number` y _(optional)_, `number` z _(optional)_, `number` w _(optional)_ | [`vector`](#vector) |
+| **distance**         | [`vector`](#vector) a, [`vector`](#vector) b                                                       | `number`            |
+| **dot**              | [`vector`](#vector) a, [`vector`](#vector) b                                                       | `number`            |
+| **lerp**             | [`vector`](#vector) a, [`vector`](#vector) b, `number` t                                           | [`vector`](#vector) |
+| **lerp_unclamped**   | [`vector`](#vector) a, [`vector`](#vector) b, `number` t                                           | [`vector`](#vector) |
+| **magnitude**        | [`vector`](#vector) a                                                                              | `number`            |
+| **max**              | [`vector`](#vector) lhs, [`vector`](#vector) rhs                                                   | [`vector`](#vector) |
+| **min**              | [`vector`](#vector) lhs, [`vector`](#vector) rhs                                                   | [`vector`](#vector) |
+| **move_towards**     | [`vector`](#vector) current, [`vector`](#vector) target, `number` max_distance_delta               | [`vector`](#vector) |
+| **normalize**        | [`vector`](#vector) a                                                                              | [`vector`](#vector) |
+| **project**          | [`vector`](#vector) a, [`vector`](#vector) b                                                       | [`vector`](#vector) |
+| **scale**            | [`vector`](#vector) a, [`vector`](#vector) b                                                       | [`vector`](#vector) |
+| **add**              | [`vector`](#vector) a, [`vector`](#vector) b                                                       | [`vector`](#vector) |
+| **subtract**         | [`vector`](#vector) a, [`vector`](#vector) b                                                       | [`vector`](#vector) |
+| **negative**         | [`vector`](#vector) a                                                                              | [`vector`](#vector) |
+| **multiply**         | [`vector`](#vector) a, `number` b                                                                  | [`vector`](#vector) |
+| **equals**           | [`vector`](#vector) a, [`vector`](#vector) b                                                       | `boolean`           |
+| **angle**            | [`vector`](#vector) from, [`vector`](#vector) to                                                   | `number`            |
+| **clamp_magnitude**  | [`vector`](#vector) a, `number` max_length                                                         | [`vector`](#vector) |
+| **cross**            | [`vector`](#vector) a, [`vector`](#vector) b                                                       | [`vector`](#vector) |
+| **project_on_plane** | [`vector`](#vector) point, [`vector`](#vector) normal                                              | [`vector`](#vector) |
+| **reflect**          | [`vector`](#vector) in_direction, [`vector`](#vector) in_normal                                    | [`vector`](#vector) |
+
+### Quaternion
+
+`quaternion`
+
+Basic Quaternion library based on `UnityEngine.Quaternion`. See Unity Scripting API about Quaternion in [Useful Links](#useful-links).
+| **function** | **arguments** | **return values** |
+| ---------------------- | -------------------------------------------------------------------------------------------------- | --------------------------- |
+| **euler** | `number` w _(optional)_, `number` y _(optional)_, `number` z _(optional)_| [`quaternion`](#quaternion) |
+| **euler** | [`vector`](#vector) vector | [`quaternion`](#quaternion) |
+| **angle** | [`quaternion`](#quaternion) a, [`quaternion`](#quaternion) b | `number` |
+| **angle_axis** | `number` angle, [`vector`](#vector) axis | [`quaternion`](#quaternion) |
+| **dot** | [`quaternion`](#quaternion) a, [`quaternion`](#quaternion) b | `number` |
+| **from_to_rotation** | [`vector`](#vector) from_rotation, [`vector`](#vector) to_direction | [`quaternion`](#quaternion) |
+| **inverse** | [`quaternion`](#quaternion) a | [`quaternion`](#quaternion) |
+| **lerp** | [`quaternion`](#quaternion) a, [`quaternion`](#quaternion) b, `number` t | [`quaternion`](#quaternion) |
+| **lerp_unclamped** | [`quaternion`](#quaternion) a, [`quaternion`](#quaternion) b, `number` t | [`quaternion`](#quaternion) |
+| **slerp** | [`quaternion`](#quaternion) a, [`quaternion`](#quaternion) b, `number` t | [`quaternion`](#quaternion) |
+| **slerp_unclamped** | [`quaternion`](#quaternion) a, [`quaternion`](#quaternion) b, `number` t | [`quaternion`](#quaternion) |
+| **look_rotation** | [`vector`](#vector) forward, [`vector`](#vector) upwards | [`quaternion`](#quaternion) |
+| **rotate_towards** | [`quaternion`](#quaternion) from, [`quaternion`](#quaternion) to, `number` max_degrees_delta | [`quaternion`](#quaternion) |
+| **multiply** | [`quaternion`](#quaternion) a, [`quaternion`](#quaternion) b | [`quaternion`](#quaternion) |
+| **multiply_on_vector** | [`quaternion`](#quaternion) a, [`vector`](#vector) b | [`vector`](#vector) |
+| **equals** | [`quaternion`](#quaternion) a, [`quaternion`](#quaternion) b | `boolean` |
 
 ### Machine
 
@@ -401,8 +440,8 @@ Basic Vector4 library based on `UnityEngine.Vector4`. See Unity Scripting API ab
 
 Machine library for key emulation, steering and sliders controlling, machine info.
 
-| **function**         | **arguments**     | **return values**                             |
-| -------------------- | ----------------- | --------------------------------------------- |
+| **function**         | **arguments**     | **return values**                      |
+| -------------------- | ----------------- | -------------------------------------- |
 | **new_key_emulator** | `string` key_code | [`key emulator`]())                    |
 | **get_refs_control** | `string` ref_key  | [`refs controller`](#refs-controller)) |
 | **get_machine_info** |                   | [`machine info`](#machine-info))       |
@@ -422,8 +461,8 @@ Library for handling direct input from keyboard, mouse, joysticks and other. See
 | **get_key**                 | `string` key_code  | `boolean`           |
 | **get_key_down**            | `string` key_code  | `boolean`           |
 | **get_mouse_button**        | `int` mouse_button | `boolean`           |
-| **get_mouse_button_down**  | `int` mouse_button | `boolean`           |
-| **get_mouse_button_up**    | `int` mouse_button | `boolean`           |
+| **get_mouse_button_down**   | `int` mouse_button | `boolean`           |
+| **get_mouse_button_up**     | `int` mouse_button | `boolean`           |
 | **any_key**                 |                    | `boolean`           |
 | **any_key_down**            |                    | `boolean`           |
 
@@ -455,12 +494,12 @@ Library for obtaining information using physics. See Unity Scripting API about P
 
 Library for getting information about multiplayer session.
 
-| **function** | **arguments** | **return values** |
-| ------------ | ------------- | ----------------- |
-| **count**    |               | `int`             |
-| **get**    |`int` player_index               | [`player info`](#player-info)           |
-| **by_id**    | `int` network_id               | [`player info`](#player-info)            |
-| **get_all**    |               | [`player info`](#player-info) array             |
+| **function** | **arguments**      | **return values**                   |
+| ------------ | ------------------ | ----------------------------------- |
+| **count**    |                    | `int`                               |
+| **get**      | `int` player_index | [`player info`](#player-info)       |
+| **by_id**    | `int` network_id   | [`player info`](#player-info)       |
+| **get_all**  |                    | [`player info`](#player-info) array |
 
 ### Lines
 
