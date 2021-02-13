@@ -444,9 +444,9 @@ Machine library for key emulation, steering and sliders controlling, machine inf
 
 | **function**         | **arguments**     | **return values**                      |
 | -------------------- | ----------------- | -------------------------------------- |
-| **new_key_emulator** | `string` key_code | [`key emulator`]())                    |
-| **get_refs_control** | `string` ref_key  | [`refs controller`](#refs-controller)) |
-| **get_machine_info** |                   | [`machine info`](#machine-info))       |
+| **new_key_emulator** | `string` key_code | [`key emulator`](#key-emulator)                    |
+| **get_refs_control** | `string` ref_key  | [`refs controller`](#refs-controller) |
+| **get_machine_info** |                   | [`machine info`](#machine-info)       |
 
 ### Input
 
