@@ -194,6 +194,17 @@ Created by [vector library](#vector-1) using `vector.new(...)`
 | **z**     | `number` |
 | **w**     | `number` |
 
+### Quaternion
+
+Created by [quaternion library](#quaternion-1) using `quaternion.euler(...)`
+
+| **field** | **type** |
+| --------- | -------- |
+| **x**     | `number` |
+| **y**     | `number` |
+| **z**     | `number` |
+| **w**     | `number` |
+
 ### Key Emulator
 
 キーのエミュレーター
