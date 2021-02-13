@@ -1,4 +1,4 @@
-## Mod Version: `1.1.5` NOW UPDATING!!!
+## Mod Version: `1.1.5`
 
 # Other Languages
 
