@@ -1,4 +1,4 @@
-## Mod Version: `1.1.6`
+## Mod Version: `1.1.5`
 # Lua Scripting Mod ユーザーマニュアル (JP)
 
 ## Table Of Contents
@@ -20,7 +20,7 @@
     + [Player Info](#player-info)
   * [Mod libraries](#mod-libraries)
     + [Rectangle](#rectangle-1)
-	+ [Texture] (#texture)
+	+ [Texture](#texture)
     + [Graphical user interface](#graphical-user-interface)
     + [Vector](#vector-1)
 	+ [Quaternion](#quaternion-1)
