@@ -352,7 +352,7 @@ Used by GUI library.
 
 | **function** | **arguments**                                                                                   | **return values**         |
 | ------------ | ----------------------------------------------------------------------------------------------- | ------------------------- |
-| **from_base64**      | `string` base64_image | `number` texture_ref) |
+| **from_base64**      | `string` base64_image | `number` texture_ref |
 
 
 ### Graphical user interface
