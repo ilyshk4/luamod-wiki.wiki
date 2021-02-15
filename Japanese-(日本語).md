@@ -1,4 +1,4 @@
-## Mod Version: `1.1.5`
+## Mod Version: `1.1.6`
 # Lua Scripting Mod ユーザーマニュアル (JP)
 
 ## Table Of Contents
@@ -20,6 +20,7 @@
     + [Player Info](#player-info)
   * [Mod libraries](#mod-libraries)
     + [Rectangle](#rectangle-1)
+	+ [Texture] (#texture)
     + [Graphical user interface](#graphical-user-interface)
     + [Vector](#vector-1)
 	+ [Quaternion](#quaternion-1)
@@ -354,43 +355,56 @@ GUIで使います。
 | ------------ | ----------------------------------------------------------------------------------------------- | ------------------------- |
 | **new**      | `int` x _(optional)_, `int` y _(optional)_, `int` width _(optional)_, `int` height _(optional)_ | [`rectangle`](#rectangle) |
 
+
+### Texture
+
+`texture`
+
+Used by GUI library.
+
+| **function** | **arguments**                                                                                   | **return values**         |
+| ------------ | ----------------------------------------------------------------------------------------------- | ------------------------- |
+| **from_base64**      | `string` base64_image | `number` texture_ref |
+
+
 ### Graphical user interface
 
 `gui`
 
 GUIライブラリは `UnityEngine.GUI` クラスをベースにしていますが、引数が変更されたクラスもあります。詳しくは[Useful Links](#useful-links)のUnity Scripting APIを参照してください。
 
-| **function**                             | **arguments**                                                                                                      | **return values**         |
-| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | ------------------------- |
-| **world_to_screen_point**                | [`vector`](#vector) world_position                                                                                 |  [`vector`](#vector)      |
-| **label**                                | [`rectangle`](#rectangle) position, `string` text                                                                  |                           |
-| **button**                               | [`rectangle`](#rectangle) position, `string` text                                                                  | `boolean`                 |
-| **toggle**                               | [`rectangle`](#rectangle) position, `boolean` value, `string` text                                                 | `boolean`                 |
-| **begin_group**                          | [`rectangle`](#rectangle) position                                                                                 |                           |
-| **begin_scroll_view**                    | [`rectangle`](#rectangle) position, [`vector`](#vector) scroll_position, [`rectangle`](#rectangle) view_rect       |                           |
-| **box**                                  | [`rectangle`](#rectangle) position, `string` text                                                                  |                           |
-| **bring_window_to_front**                | `int` window_id                                                                                                    |                           |
-| **bring_window_to_back**                 | `int` window_id                                                                                                    |                           |
-| **drag_window**                          |                                                                                                                    |                           |
-| **end_group**                            |                                                                                                                    |                           |
-| **end_scroll_view**                      |                                                                                                                    |                           |
-| **focus_control**                        | `string` name                                                                                                      |                           |
-| **focus_window**                         | `string` name                                                                                                      |                           |
-| **get_name_of_focused_control**          |                                                                                                                    | `string`                  |
-| **horizontal_scrollbar**                 | [`rectangle`](#rectangle) position, `number` value, `number` size, `number` left_value, `number` right_value       | `number`                  |
-| **horizontal_slider**                    | [`rectangle`](#rectangle) position, `number` value, `number` left_value, `number` right_value                      | `number`                  |
-| **modal_window)** _(arguments are changed)_ | `int` id, [`rectangle`](#rectangle) client_rect, `string` text, _function_ (args: `int` window_id; `void`)         | [`rectangle`](#rectangle) |
-| **password_field**                       | [`rectangle`](#rectangle) position, `string` password, `char` mask                                                 | `string`                  |
-| **repeat_button**                        | [`rectangle`](#rectangle) position, `string` text                                                                  | `boolean`                 |
-| **scroll_to**                            | [`rectangle`](#rectangle) position                                                                                 |                           |
-| **selection_grid**                       | [`rectangle`](#rectangle) position, `int` selected, `string` array texts, `int` x_count                           | `int`                     |
-| **set_next_control_name**                | `string` name                                                                                                      |                           |
-| **text_area**                            | [`rectangle`](#rectangle) position, `string` text                                                                  | `string`                  |
-| **text_field**                           | [`rectangle`](#rectangle) position, `string` text                                                                  | `string`                  |
-| **unfocus_window**                       |                                                                                                                    |                           |
-| **vertical_scrollbar**                   | [`rectangle`](#rectangle) position, `number` value, `number` size, `number` top_value, `number` buttom_value       | `number`                  |
-| **vertical_slider**                      | [`rectangle`](#rectangle) position, `number` value, `number` top_value, `number` buttom_value                      | `number`                  |
-| **window** _(arguments are changed)_       | `int` window_id, [`rectangle`](#rectangle) client_rect, `string` title, _function_ (args: `int` window_id; `void`) | [`rectangle`](#rectangle) |
+| **function**                                | **arguments**                                                                                                       | **return values**         |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | ------------------------- |
+| **world_to_screen_point**                   | [`vector`](#vector) world_position                                                                                  | [`vector`](#vector)       |
+| **draw_texture**                   		  | [`rectangle`](#rectangle) position, `number` texture_ref                                                             |                           |
+| **label**                                   | [`rectangle`](#rectangle) position, `string` text                                                                   |                           |
+| **button**                                  | [`rectangle`](#rectangle) position, `string` text                                                                   | `boolean`                 |
+| **toggle**                                  | [`rectangle`](#rectangle) position, `boolean` value, `string` text                                                  | `boolean`                 |
+| **begin_group**                             | [`rectangle`](#rectangle) position                                                                                  |                           |
+| **begin_scroll_view**                       | [`rectangle`](#rectangle) position, [`vector`](#vector) scroll_position, [`rectangle`](#rectangle) view_rect        |                           |
+| **box**                                     | [`rectangle`](#rectangle) position, `string` text                                                                   |                           |
+| **bring_window_to_front**                   | `int` window_id                                                                                                     |                           |
+| **bring_window_to_back**                    | `int` window_id                                                                                                     |                           |
+| **drag_window**                             |                                                                                                                     |                           |
+| **end_group**                               |                                                                                                                     |                           |
+| **end_scroll_view**                         |                                                                                                                     |                           |
+| **focus_control**                           | `string` name                                                                                                       |                           |
+| **focus_window**                            | `string` name                                                                                                       |                           |
+| **get_name_of_focused_control**             |                                                                                                                     | `string`                  |
+| **horizontal_scrollbar**                    | [`rectangle`](#rectangle) position, `number` value, `number` size, `number` left_value, `number` right_value        | `number`                  |
+| **horizontal_slider**                       | [`rectangle`](#rectangle) position, `number` value, `number` left_value, `number` right_value                       | `number`                  |
+| **modal_window** _(arguments were changed)_ | `int` id, [`rectangle`](#rectangle) client*rect, `string` text, \_function* (args: `int` window_id; `void`)         | [`rectangle`](#rectangle) |
+| **password_field**                          | [`rectangle`](#rectangle) position, `string` password, `char` mask                                                  | `string`                  |
+| **repeat_button**                           | [`rectangle`](#rectangle) position, `string` text                                                                   | `boolean`                 |
+| **scroll_to**                               | [`rectangle`](#rectangle) position                                                                                  |                           |
+| **selection_grid**                          | [`rectangle`](#rectangle) position, `int` selected, `string` array texts, `int` x_count                             | `int`                     |
+| **set_next_control_name**                   | `string` name                                                                                                       |                           |
+| **text_area**                               | [`rectangle`](#rectangle) position, `string` text                                                                   | `string`                  |
+| **text_field**                              | [`rectangle`](#rectangle) position, `string` text                                                                   | `string`                  |
+| **unfocus_window**                          |                                                                                                                     |                           |
+| **vertical_scrollbar**                      | [`rectangle`](#rectangle) position, `number` value, `number` size, `number` top_value, `number` buttom_value        | `number`                  |
+| **vertical_slider**                         | [`rectangle`](#rectangle) position, `number` value, `number` top_value, `number` buttom_value                       | `number`                  |
+| **window** _(arguments are changed)_        | `int` window*id, [`rectangle`](#rectangle) client_rect, `string` title, \_function* (args: `int` window_id; `void`) | [`rectangle`](#rectangle) |
 
 ### Vector
 
