@@ -364,7 +364,7 @@ GUI library based on `UnityEngine.GUI` class except for some functions where arg
 | **function**                                | **arguments**                                                                                                       | **return values**         |
 | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | ------------------------- |
 | **world_to_screen_point**                   | [`vector`](#vector) world_position                                                                                  | [`vector`](#vector)       |
-| **draw_texture**                   		  | [`rectangle`](#rectangle) position,`number` texture_ref                                                             |                           |
+| **draw_texture**                   		  | [`rectangle`](#rectangle) position, `number` texture_ref                                                             |                           |
 | **label**                                   | [`rectangle`](#rectangle) position, `string` text                                                                   |                           |
 | **button**                                  | [`rectangle`](#rectangle) position, `string` text                                                                   | `boolean`                 |
 | **toggle**                                  | [`rectangle`](#rectangle) position, `boolean` value, `string` text                                                  | `boolean`                 |
