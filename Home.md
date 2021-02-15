@@ -1,4 +1,4 @@
-## Mod Version: `1.1.5`
+## Mod Version: `1.1.6`
 
 # Other Languages
 
@@ -29,6 +29,7 @@ Thanks to [kudan](https://twitter.com/kudan_b) for the japanese translation!
 - [Mod libraries](#mod-libraries)
   - [Rectangle](#rectangle-1)
   - [Graphical user interface](#graphical-user-interface)
+  - [Texture](#texture)
   - [Vector](#vector-1)
   - [Quaternion](#quaternion-1)
   - [Machine](#machine)
@@ -343,6 +344,17 @@ Used by GUI library.
 | ------------ | ----------------------------------------------------------------------------------------------- | ------------------------- |
 | **new**      | `int` x _(optional)_, `int` y _(optional)_, `int` width _(optional)_, `int` height _(optional)_ | [`rectangle`](#rectangle) |
 
+### Texture
+
+`texture`
+
+Used by GUI library.
+
+| **function** | **arguments**                                                                                   | **return values**         |
+| ------------ | ----------------------------------------------------------------------------------------------- | ------------------------- |
+| **from_base64**      | `string` base64_image | `number` texture_ref) |
+
+
 ### Graphical user interface
 
 `gui`
@@ -352,6 +364,7 @@ GUI library based on `UnityEngine.GUI` class except for some functions where arg
 | **function**                                | **arguments**                                                                                                       | **return values**         |
 | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | ------------------------- |
 | **world_to_screen_point**                   | [`vector`](#vector) world_position                                                                                  | [`vector`](#vector)       |
+| **draw_texture**                   		  | [`rectangle`](#rectangle) position,`number` texture_ref                                                             |                           |
 | **label**                                   | [`rectangle`](#rectangle) position, `string` text                                                                   |                           |
 | **button**                                  | [`rectangle`](#rectangle) position, `string` text                                                                   | `boolean`                 |
 | **toggle**                                  | [`rectangle`](#rectangle) position, `boolean` value, `string` text                                                  | `boolean`                 |
