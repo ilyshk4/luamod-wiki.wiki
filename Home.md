@@ -262,7 +262,7 @@ Created by [machine](#machine) using `machine.get_machine_info(...)`.
 
 | **field**                                                       | **type**                                                                                                   |
 | --------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| **get_block_info** _(local machine only)_                       | _function_ (args: `string` ref*key, `int` index_of_all *(optional)\_; returns [`block info`](#block-info)) |
+| **get_block_info** _(local machine only)_                       | _function_ (args: `string` ref_key, `int` index_of_all _(optional)_; returns [`block info`](#block-info)) |
 | **get_block_info** _(both local and another player\`s machine)_ | _function_ (args: `int` build_index; returns [`block info`](#block-info))                                  |
 | **block_count**                                                 | _function_ (no args; returns `int`)                                                                        |
 | **cluster_count**                                               | _function_ (no args; returns `int`)                                                                        |
