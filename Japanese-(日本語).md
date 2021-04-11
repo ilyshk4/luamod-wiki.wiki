@@ -617,8 +617,8 @@ Library for getting information about level entities (works only with level edit
 | **get_all_by_id**       | `int` id                                    | [`entity`](#level-entity) array |
 | **get_all_by_category** | `string` category                           | [`entity`](#level-entity) array |
 | **get_all_in_sphere**   | [`vector`](#vector) origin, `number` radius | [`entity`](#level-entity) array |
-| **get_nearest**         | [`vector`](#vector) origin                  | [`entity`](#level-entity) array |
-| **get_nearest_alive**   | [`vector`](#vector) origin                  | [`entity`](#level-entity) array |
+| **get_nearest**         | [`vector`](#vector) origin                  | [`entity`](#level-entity)|
+| **get_nearest_alive**   | [`vector`](#vector) origin                  | [`entity`](#level-entity)|
 
 ### Time
 
