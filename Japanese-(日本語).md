@@ -1,43 +1,48 @@
-## Mod Version: `1.1.5`
+## Mod Version: `1.1.7`
+
 # Lua Scripting Mod ユーザーマニュアル (JP)
 
 ## Table Of Contents
-  * [導入](#--)
-  * [便利なリンク](#------)
-  * [このModでできること](#--mod------)
-  * [このModの概要](#--mod---)
-  * [Luaのテーブル](#lua-----)
-    + [Rectangle](#rectangle)
-    + [Vector](#vector)
-	+ [Quaternion](#quaternion)
-    + [Key Emulator](#key-emulator)
-    + [Refs Controller](#refs-controller)
-    + [Block Info](#block-info)
-    + [Machine Info](#machine-info)
-    + [Raycast Hit](#raycast-hit)
-    + [Collider](#collider)
-    + [Line Renderer (WIP)](#line-renderer--wip-)
-    + [Player Info](#player-info)
-  * [Mod libraries](#mod-libraries)
-    + [Rectangle](#rectangle-1)
-	+ [Texture](#texture)
-    + [Graphical user interface](#graphical-user-interface)
-    + [Vector](#vector-1)
-	+ [Quaternion](#quaternion-1)
-    + [Machine](#machine)
-    + [Input](#input)
-    + [Cursor](#cursor)
-    + [Physics](#physics)
-    + [Players](#players)
-    + [Lines](#lines)
-    + [Screen](#screen)
-    + [Chat](#chat)
+
+- [導入](#--)
+- [便利なリンク](#------)
+- [この Mod でできること](#--mod------)
+- [この Mod の概要](#--mod---)
+- [Lua のテーブル](#lua-----)
+  - [Rectangle](#rectangle)
+  - [Vector](#vector)
+  - [Quaternion](#quaternion)
+  - [Key Emulator](#key-emulator)
+  - [Refs Controller](#refs-controller)
+  - [Block Info](#block-info)
+  - [Machine Info](#machine-info)
+  - [Raycast Hit](#raycast-hit)
+  - [Collider](#collider)
+  - [Line Renderer (WIP)](#line-renderer--wip-)
+  - [Player Info](#player-info)
+  - [Level Entity](#level-entity)
+- [Mod libraries](#mod-libraries)
+  - [Rectangle](#rectangle-1)
+  - [Texture](#texture)
+  - [Graphical user interface](#graphical-user-interface)
+  - [Vector](#vector-1)
+  - [Quaternion](#quaternion-1)
+  - [Machine](#machine)
+  - [Input](#input)
+  - [Cursor](#cursor)
+  - [Physics](#physics)
+  - [Players](#players)
+  - [Lines](#lines)
+  - [Screen](#screen)
+  - [Chat](#chat)
+  - [Level Entitites](#level-entities)
+  - [Time](#time)
 
 ## 導入
 
-このmodは、コンパイルの手順を踏まずにゲーム内でLuaスクリプトを作成して実行する機能を提供し、マルチプレイにも対応することで、より複雑なマシンを作成することを補助します。スクリプトはローカルプレイヤーのマシンのみ制御でき、レベルオブジェクトやほかのプレイヤーのマシンには一切影響を与えません。
+この mod は、コンパイルの手順を踏まずにゲーム内で Lua スクリプトを作成して実行する機能を提供し、マルチプレイにも対応することで、より複雑なマシンを作成することを補助します。スクリプトはローカルプレイヤーのマシンのみ制御でき、レベルオブジェクトやほかのプレイヤーのマシンには一切影響を与えません。
 
- [UniLua](https://github.com/xebecnan/UniLua)の著者さんありがとう！
+[UniLua](https://github.com/xebecnan/UniLua)の著者さんありがとう！
 
 ## 便利なリンク
 
@@ -50,22 +55,22 @@
 - [Unity – Scripting API: Input.](https://docs.unity3d.com/ScriptReference/Input.html)
 - [Unity – Scripting API: Physics.](https://docs.unity3d.com/ScriptReference/Physics.html)
 
-## このModでできること
+## この Mod でできること
 
-- マシンをロードしたり、新規作成したりすると、MODはそのマシンのLuaRootファイルを探し、あれば自動的にロードします。無い場合は、現在のマシンに新しいLuaRootを作成します。
-- LuaRootは全てのLuaファイルやフォルダが格納されているディレクトリです。Ctrl+Lを押すと表示されるModメニューの`Open LuaRoot`ボタンでこのフォルダを開けます。
-- マシンを再生すると、Modは`main.lua`というスクリプトを実行し、致命的なエラーが無ければ、ModはLuaRootをマシンに保存します。
-- マシンを保存すると、Luaのセーブも行われます。`Save LuaRoot manualy`ボタンでも保存されます。
-- Machineのスクリプトには全てのunityのコールバックが含まれます。デフォルトのLuaスクリプトファイルには全てのコールバックについて簡単な説明書きが書いてあります。
+- マシンをロードしたり、新規作成したりすると、MOD はそのマシンの LuaRoot ファイルを探し、あれば自動的にロードします。無い場合は、現在のマシンに新しい LuaRoot を作成します。
+- LuaRoot は全ての Lua ファイルやフォルダが格納されているディレクトリです。Ctrl+L を押すと表示される Mod メニューの`Open LuaRoot`ボタンでこのフォルダを開けます。
+- マシンを再生すると、Mod は`main.lua`というスクリプトを実行し、致命的なエラーが無ければ、Mod は LuaRoot をマシンに保存します。
+- マシンを保存すると、Lua のセーブも行われます。`Save LuaRoot manualy`ボタンでも保存されます。
+- Machine のスクリプトには全ての unity のコールバックが含まれます。デフォルトの Lua スクリプトファイルには全てのコールバックについて簡単な説明書きが書いてあります。
 
-## このModの概要
+## この Mod の概要
 
-- 主な機能として、play、update、late_update、fixed_update、on_guiがあります。これらに関しては[Unity Scripting API](https://docs.unity3d.com/Manual/ExecutionOrder.html) を参照してください。
+- 主な機能として、play、update、late_update、fixed_update、on_gui があります。これらに関しては[Unity Scripting API](https://docs.unity3d.com/Manual/ExecutionOrder.html) を参照してください。
   - `play` はシミュレーション開始時に読み込まれます。ほとんど役に立ちません。
   - `update` はフレーム更新のたびに読み込まれます。 [プレイヤーの入力の検出](#Input)に用います。
   - `late_update` はフレーム更新後に呼び出されます。
-  - `fixed_update` は1秒ごとに一定回数（100Hz）呼び出されます。物理演算などに用います。
-  - `on_gui` は、画面上にGUIを描画するためだけに呼び出されます。
+  - `fixed_update` は 1 秒ごとに一定回数（100Hz）呼び出されます。物理演算などに用います。
+  - `on_gui` は、画面上に GUI を描画するためだけに呼び出されます。
 - キーのエミュレートは [key emulator](#key-emulator)によって行います。起動、停止、クリックを行うことができます。
 
 ```lua
@@ -75,13 +80,13 @@ some_key_emulator.stop()
 some_key_emulator.click()
 ```
 
-- パーツ設定のそれぞれのスライダーの値は、新しい [`reference controller`](#refs-controller)を作成することで変更できます。reference controllerは、同じ`reference key`が与えられたパーツには同じ制御を行います。
+- パーツ設定のそれぞれのスライダーの値は、新しい [`reference controller`](#refs-controller)を作成することで変更できます。reference controller は、同じ`reference key`が与えられたパーツには同じ制御を行います。
 
 1. ブロックに`reference key`を割り当てます。ここでは車輪を用います。車輪を強制的に回転させるのではなく、速度を変えているので、自動をオンにするのを忘れないようにしましょう。この画像の場合、`reference key`は `rotor`と名付けました。
 
 ![Assign reference key to the block.](https://i.imgur.com/woPp6Tk.png)
 
-2. 変更したいスライダーのmapper typeを調べます。`ctrl+L`を押した状態でパーツ設定を開くと確認できます。 ここでは `speed`のスライダーの値を変更することにします。
+2. 変更したいスライダーの mapper type を調べます。`ctrl+L`を押した状態でパーツ設定を開くと確認できます。 ここでは `speed`のスライダーの値を変更することにします。
 
 ![Find out mapper type key name of the slider you are changing.](https://i.imgur.com/8dZKDDo.png)
 
@@ -165,9 +170,9 @@ chat.write_global('<color=\"green\">Hello, everyone!</color>')
 
 - 新しい機能もドシドシ募集中！
 
-## Luaのテーブル
+## Lua のテーブル
 
-このModで使われているLuaインタプリンタにはオブジェクト指向プログラミングのようなものはありませんが、テーブル型はあります！テーブル型は値を格納したり、関数を格納したりできます。但し参照は無く、毎回新しいテーブルが生成されるだけなので注意してください（参照はいずれ導入するかも）。
+この Mod で使われている Lua インタプリンタにはオブジェクト指向プログラミングのようなものはありませんが、テーブル型はあります！テーブル型は値を格納したり、関数を格納したりできます。但し参照は無く、毎回新しいテーブルが生成されるだけなので注意してください（参照はいずれ導入するかも）。
 
 ### Rectangle
 
@@ -264,28 +269,29 @@ Created by [machine info](#machine-info) using `machine_info.get_block_info(...)
 
 Created by [machine](#machine) using `machine.get_machine_info(...)`.
 
-| **field**                                                       | **type**                                                                                                  |
-| --------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| **get_block_info** _(local machine only)_                       | _function_ (args: `string` ref_key, `int` index_of_all _(optional)_; returns [`block info`](#block-info)) |
-| **get_block_info** _(both local and another player\`s machine)_ | _function_ (args: `int` build_index; returns [`block info`](#block-info))                    |
-| **block_count**                                                 | _function_ (no args; returns `int`)                                                                       |
-| **cluster_count**                                               | _function_ (no args; returns `int`)                                                                       |
-| **center**                                                      | _function_ (no args; returns [`vector`](#vector))                                                         |
-| **mass**                                                        | _function_ (no args; returns `number`)                                                                    |
-| **middle**                                                      | _function_ (no args; returns [`vector`](#vector))                                                         |
-| **name**                                                        | _function_ (no args; returns `string`)                                                                    |
-| **player_id**                                                   | _function_ (no args; returns `int`)                                                                       |
-| **player**                                                   | _function_ (no args; returns [`player info`](#player-info))                                                                       |
-| **position**                                                    | _function_ (no args; returns [`vector`](#vector))                                                         |
-| **rotation**                                                    | _function_ (no args; returns [`vector`](#vector))                                                         |
-| **velocity**                                                    | _function_ (no args; returns [`vector`](#vector))                                                         |
-| **angular_velocity**                                            | _function_ (no args; returns [`vector`](#vector))                                                         |
-| **size**                                                        | _function_ (no args; returns [`vector`](#vector))                                                         |
-| **unbreakable**                                                 | _function_ (no args; returns `boolean`)                                                                   |
-| **infinite_ammo**                                               | _function_ (no args; returns `boolean`)                                                                   |
-| **is_dragging_blocks**                                          | _function_ (no args; returns `boolean`)                                                                   |
-| **team**                                                        | _function_ (no args; returns `int`)                                                                       |
-| **is_simulating**                                                        | _function_ (no args; returns `boolean`)                                                                       |
+| **field**                                                       | **type**                                                                                                   |
+| --------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| **get_block_info** _(local machine only)_                       | _function_ (args: `string` ref*key, `int` index_of_all *(optional)\_; returns [`block info`](#block-info)) |
+| **get_block_info** _(both local and another player\`s machine)_ | _function_ (args: `int` build_index; returns [`block info`](#block-info))                                  |
+| **block_count**                                                 | _function_ (no args; returns `int`)                                                                        |
+| **cluster_count**                                               | _function_ (no args; returns `int`)                                                                        |
+| **center**                                                      | _function_ (no args; returns [`vector`](#vector))                                                          |
+| **mass**                                                        | _function_ (no args; returns `number`)                                                                     |
+| **middle**                                                      | _function_ (no args; returns [`vector`](#vector))                                                          |
+| **name**                                                        | _function_ (no args; returns `string`)                                                                     |
+| **player_id**                                                   | _function_ (no args; returns `int`)                                                                        |
+| **player**                                                      | _function_ (no args; returns [`player info`](#player-info))                                                |
+| **position**                                                    | _function_ (no args; returns [`vector`](#vector))                                                          |
+| **rotation**                                                    | _function_ (no args; returns [`vector`](#vector))                                                          |
+| **velocity**                                                    | _function_ (no args; returns [`vector`](#vector))                                                          |
+| **angular_velocity**                                            | _function_ (no args; returns [`vector`](#vector))                                                          |
+| **size**                                                        | _function_ (no args; returns [`vector`](#vector))                                                          |
+| **unbreakable**                                                 | _function_ (no args; returns `boolean`)                                                                    |
+| **infinite_ammo**                                               | _function_ (no args; returns `boolean`)                                                                    |
+| **is_dragging_blocks**                                          | _function_ (no args; returns `boolean`)                                                                    |
+| **team**                                                        | _function_ (no args; returns `int`)                                                                        |
+| **is_simulating**                                               | _function_ (no args; returns `boolean`)                                                                    |
+
 ### Raycast Hit
 
 レイキャストのヒット判定
@@ -327,17 +333,35 @@ Created by [lines](#lines) library using `lines.new_line_renderer()`.
 
 Created by [players](#players) library using `players.get(...)` and other.
 
-| **field**      | **type**                                                                |
-| -------------- | ----------------------------------------------------------------------- |
-| **in_local_sim** | _function_ (no args; returns `boolean`) |
-| **is_host** | _function_ (no args; `boolean`) |
-| **is_local_player** | _function_ (no args; returns `boolean`) |
-| **is_spectator** | _function_ (no args; returns `boolean`) |
-| **is_simulating** | _function_ (no args; returns `boolean`) |
-| **name** | _function_ (no args; returns `string`) |
-| **id** | _function_ (no args; returns `int`) |
-| **team** | _function_ (no args; returns `id`) |
+| **field**            | **type**                                                      |
+| -------------------- | ------------------------------------------------------------- |
+| **in_local_sim**     | _function_ (no args; returns `boolean`)                       |
+| **is_host**          | _function_ (no args; `boolean`)                               |
+| **is_local_player**  | _function_ (no args; returns `boolean`)                       |
+| **is_spectator**     | _function_ (no args; returns `boolean`)                       |
+| **is_simulating**    | _function_ (no args; returns `boolean`)                       |
+| **name**             | _function_ (no args; returns `string`)                        |
+| **id**               | _function_ (no args; returns `int`)                           |
+| **team**             | _function_ (no args; returns `id`)                            |
 | **get_machine_info** | _function_ (no args; returns [`machine info`](#machine-info)) |
+
+### Level Entity
+
+Created by [entities](#level-entities) library using `entities.get(...)` and other.
+
+| **field**        | **type**                                          |
+| ---------------- | ------------------------------------------------- |
+| **position**     | _function_ (no args; returns [`vector`](#vector)) |
+| **rotation**     | _function_ (no args; returns [`vector`](#vector)) |
+| **scale**        | _function_ (no args; returns [`vector`](#vector)) |
+| **velocity**     | _function_ (no args; returns [`vector`](#vector)) |
+| **is_destroyed** | _function_ (no args; returns `bool`)              |
+| **id**           | _function_ (no args; returns `int`)               |
+| **name**         | _function_ (no args; returns `string`)            |
+| **category**     | _function_ (no args; returns `string`)            |
+| **team**         | _function_ (no args; returns `int`)               |
+| **max_health**   | _function_ (no args; returns `number`)            |
+| **health**       | _function_ (no args; returns `number`)            |
 
 ## Mod libraries
 
@@ -349,12 +373,11 @@ Created by [players](#players) library using `players.get(...)` and other.
 
 `rect`
 
-GUIで使います。
+GUI で使います。
 
 | **function** | **arguments**                                                                                   | **return values**         |
 | ------------ | ----------------------------------------------------------------------------------------------- | ------------------------- |
 | **new**      | `int` x _(optional)_, `int` y _(optional)_, `int` width _(optional)_, `int` height _(optional)_ | [`rectangle`](#rectangle) |
-
 
 ### Texture
 
@@ -362,21 +385,20 @@ GUIで使います。
 
 Used by GUI library.
 
-| **function** | **arguments**                                                                                   | **return values**         |
-| ------------ | ----------------------------------------------------------------------------------------------- | ------------------------- |
-| **from_base64**      | `string` base64_image | `number` texture_ref |
-
+| **function**    | **arguments**         | **return values**    |
+| --------------- | --------------------- | -------------------- |
+| **from_base64** | `string` base64_image | `number` texture_ref |
 
 ### Graphical user interface
 
 `gui`
 
-GUIライブラリは `UnityEngine.GUI` クラスをベースにしていますが、引数が変更されたクラスもあります。詳しくは[Useful Links](#useful-links)のUnity Scripting APIを参照してください。
+GUI ライブラリは `UnityEngine.GUI` クラスをベースにしていますが、引数が変更されたクラスもあります。詳しくは[Useful Links](#useful-links)の Unity Scripting API を参照してください。
 
 | **function**                                | **arguments**                                                                                                       | **return values**         |
 | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | ------------------------- |
 | **world_to_screen_point**                   | [`vector`](#vector) world_position                                                                                  | [`vector`](#vector)       |
-| **draw_texture**                   		  | [`rectangle`](#rectangle) position, `number` texture_ref                                                             |                           |
+| **draw_texture**                            | [`rectangle`](#rectangle) position, `number` texture_ref                                                            |                           |
 | **label**                                   | [`rectangle`](#rectangle) position, `string` text                                                                   |                           |
 | **button**                                  | [`rectangle`](#rectangle) position, `string` text                                                                   | `boolean`                 |
 | **toggle**                                  | [`rectangle`](#rectangle) position, `boolean` value, `string` text                                                  | `boolean`                 |
@@ -443,26 +465,24 @@ Basic Vector4 library based on `UnityEngine.Vector4`. See Unity Scripting API ab
 
 Basic Quaternion library based on `UnityEngine.Quaternion`. See Unity Scripting API about Quaternion in [Useful Links](#useful-links).
 
-| **function** | **arguments** | **return values** |
-| ---------------------- | -------------------------------------------------------------------------------------------------- | --------------------------- |
-| **euler** | `number` w _(optional)_, `number` y _(optional)_, `number` z _(optional)_| [`quaternion`](#quaternion) |
-| **euler** | [`vector`](#vector) vector | [`quaternion`](#quaternion) |
-| **angle** | [`quaternion`](#quaternion) a, [`quaternion`](#quaternion) b | `number` |
-| **angle_axis** | `number` angle, [`vector`](#vector) axis | [`quaternion`](#quaternion) |
-| **dot** | [`quaternion`](#quaternion) a, [`quaternion`](#quaternion) b | `number` |
-| **from_to_rotation** | [`vector`](#vector) from_rotation, [`vector`](#vector) to_direction | [`quaternion`](#quaternion) |
-| **inverse** | [`quaternion`](#quaternion) a | [`quaternion`](#quaternion) |
-| **lerp** | [`quaternion`](#quaternion) a, [`quaternion`](#quaternion) b, `number` t | [`quaternion`](#quaternion) |
-| **lerp_unclamped** | [`quaternion`](#quaternion) a, [`quaternion`](#quaternion) b, `number` t | [`quaternion`](#quaternion) |
-| **slerp** | [`quaternion`](#quaternion) a, [`quaternion`](#quaternion) b, `number` t | [`quaternion`](#quaternion) |
-| **slerp_unclamped** | [`quaternion`](#quaternion) a, [`quaternion`](#quaternion) b, `number` t | [`quaternion`](#quaternion) |
-| **look_rotation** | [`vector`](#vector) forward, [`vector`](#vector) upwards | [`quaternion`](#quaternion) |
-| **rotate_towards** | [`quaternion`](#quaternion) from, [`quaternion`](#quaternion) to, `number` max_degrees_delta | [`quaternion`](#quaternion) |
-| **multiply** | [`quaternion`](#quaternion) a, [`quaternion`](#quaternion) b | [`quaternion`](#quaternion) |
-| **multiply_on_vector** | [`quaternion`](#quaternion) a, [`vector`](#vector) b | [`vector`](#vector) |
-| **equals** | [`quaternion`](#quaternion) a, [`quaternion`](#quaternion) b | `boolean` |
-
-
+| **function**           | **arguments**                                                                                | **return values**           |
+| ---------------------- | -------------------------------------------------------------------------------------------- | --------------------------- |
+| **euler**              | `number` w _(optional)_, `number` y _(optional)_, `number` z _(optional)_                    | [`quaternion`](#quaternion) |
+| **euler**              | [`vector`](#vector) vector                                                                   | [`quaternion`](#quaternion) |
+| **angle**              | [`quaternion`](#quaternion) a, [`quaternion`](#quaternion) b                                 | `number`                    |
+| **angle_axis**         | `number` angle, [`vector`](#vector) axis                                                     | [`quaternion`](#quaternion) |
+| **dot**                | [`quaternion`](#quaternion) a, [`quaternion`](#quaternion) b                                 | `number`                    |
+| **from_to_rotation**   | [`vector`](#vector) from_rotation, [`vector`](#vector) to_direction                          | [`quaternion`](#quaternion) |
+| **inverse**            | [`quaternion`](#quaternion) a                                                                | [`quaternion`](#quaternion) |
+| **lerp**               | [`quaternion`](#quaternion) a, [`quaternion`](#quaternion) b, `number` t                     | [`quaternion`](#quaternion) |
+| **lerp_unclamped**     | [`quaternion`](#quaternion) a, [`quaternion`](#quaternion) b, `number` t                     | [`quaternion`](#quaternion) |
+| **slerp**              | [`quaternion`](#quaternion) a, [`quaternion`](#quaternion) b, `number` t                     | [`quaternion`](#quaternion) |
+| **slerp_unclamped**    | [`quaternion`](#quaternion) a, [`quaternion`](#quaternion) b, `number` t                     | [`quaternion`](#quaternion) |
+| **look_rotation**      | [`vector`](#vector) forward, [`vector`](#vector) upwards                                     | [`quaternion`](#quaternion) |
+| **rotate_towards**     | [`quaternion`](#quaternion) from, [`quaternion`](#quaternion) to, `number` max_degrees_delta | [`quaternion`](#quaternion) |
+| **multiply**           | [`quaternion`](#quaternion) a, [`quaternion`](#quaternion) b                                 | [`quaternion`](#quaternion) |
+| **multiply_on_vector** | [`quaternion`](#quaternion) a, [`vector`](#vector) b                                         | [`vector`](#vector)         |
+| **equals**             | [`quaternion`](#quaternion) a, [`quaternion`](#quaternion) b                                 | `boolean`                   |
 
 ### Machine
 
@@ -472,8 +492,8 @@ Basic Quaternion library based on `UnityEngine.Quaternion`. See Unity Scripting 
 
 キーのエミュレート、スライダとステアリングの制御、マシン情報のためのライブラリ。
 
-| **function**         | **arguments**     | **return values**                             |
-| -------------------- | ----------------- | --------------------------------------------- |
+| **function**         | **arguments**     | **return values**                      |
+| -------------------- | ----------------- | -------------------------------------- |
 | **new_key_emulator** | `string` key_code | [`key emulator`]())                    |
 | **get_refs_control** | `string` ref_key  | [`refs controller`](#refs-controller)) |
 | **get_machine_info** |                   | [`machine info`](#machine-info))       |
@@ -484,7 +504,7 @@ Basic Quaternion library based on `UnityEngine.Quaternion`. See Unity Scripting 
 
 `input`
 
-キーボード、マウス、ジョイスティックなどから直接入力を行うためのライブラリ。詳しくは[Useful Links](#useful-links)のUnity Scripting APIを参照してください。
+キーボード、マウス、ジョイスティックなどから直接入力を行うためのライブラリ。詳しくは[Useful Links](#useful-links)の Unity Scripting API を参照してください。
 
 | **function**                | **arguments**      | **return values**   |
 | --------------------------- | ------------------ | ------------------- |
@@ -495,8 +515,8 @@ Basic Quaternion library based on `UnityEngine.Quaternion`. See Unity Scripting 
 | **get_key**                 | `string` key_code  | `boolean`           |
 | **get_key_down**            | `string` key_code  | `boolean`           |
 | **get_mouse_button**        | `int` mouse_button | `boolean`           |
-| **get_mouse_button_down**  | `int` mouse_button | `boolean`           |
-| **get_mouse_button_up**    | `int` mouse_button | `boolean`           |
+| **get_mouse_button_down**   | `int` mouse_button | `boolean`           |
+| **get_mouse_button_up**     | `int` mouse_button | `boolean`           |
 | **any_key**                 |                    | `boolean`           |
 | **any_key_down**            |                    | `boolean`           |
 
@@ -518,7 +538,7 @@ Basic Quaternion library based on `UnityEngine.Quaternion`. See Unity Scripting 
 
 `physics`
 
-物理関係の情報を得るためのライブラリ。詳しくは[Useful Links](#useful-links)のUnity Scripting APIを参照してください。
+物理関係の情報を得るためのライブラリ。詳しくは[Useful Links](#useful-links)の Unity Scripting API を参照してください。
 
 | **function**       | **arguments**                                             | **return values**             |
 | ------------------ | --------------------------------------------------------- | ----------------------------- |
@@ -534,12 +554,12 @@ Basic Quaternion library based on `UnityEngine.Quaternion`. See Unity Scripting 
 
 マルチプレイのセッションの情報を得るためのライブラリ。
 
-| **function** | **arguments** | **return values** |
-| ------------ | ------------- | ----------------- |
-| **count**    |               | `int`             |
-| **get**    |`int` player_index               | [`player info`](#player-info)           |
-| **by_id**    | `int` network_id               | [`player info`](#player-info)            |
-| **get_all**    |               | [`player info`](#player-info) array             |
+| **function** | **arguments**      | **return values**                   |
+| ------------ | ------------------ | ----------------------------------- |
+| **count**    |                    | `int`                               |
+| **get**      | `int` player_index | [`player info`](#player-info)       |
+| **by_id**    | `int` network_id   | [`player info`](#player-info)       |
+| **get_all**  |                    | [`player info`](#player-info) array |
 
 ### Lines
 
@@ -582,5 +602,33 @@ Basic Quaternion library based on `UnityEngine.Quaternion`. See Unity Scripting 
 | **write_team**   | `string` text                                             |                   |
 | **write_global** | `string` text                                             |                   |
 | **clear**        |                                                           |                   |
+
+### Level Entities
+
+`entities`
+
+Library for getting information about level entities (works only with level editor and multiplayer).
+
+| **function**            | **arguments**                               | **return values**         |
+| ----------------------- | ------------------------------------------- | ------------------------- |
+| **count**               |                                             | `int`                     |
+| **get_all**             |                                             | [`entity`](#entity) array |
+| **get_all_by_name**     | `string` name                               | [`entity`](#entity) array |
+| **get_all_by_id**       | `int` id                                    | [`entity`](#entity) array |
+| **get_all_by_category** | `string` category                           | [`entity`](#entity) array |
+| **get_all_in_sphere**   | [`vector`](#vector) origin, `number` radius | [`entity`](#entity) array |
+| **get_nearest**         | [`vector`](#vector) origin                  | [`entity`](#entity) array |
+| **get_nearest_alive**   | [`vector`](#vector) origin                  | [`entity`](#entity) array |
+
+### Time
+
+`time`
+
+| **function**         | **arguments** | **return values** |
+| -------------------- | ------------- | ----------------- |
+| **time**             |               | `number`          |
+| **delta_time**       |               | `number`          |
+| **fixed_delta_time** |               | `number`          |
+| **time_scale**       |               | `number`          |
 
 読んでくれてありがとう！
