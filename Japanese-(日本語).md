@@ -612,13 +612,13 @@ Library for getting information about level entities (works only with level edit
 | **function**            | **arguments**                               | **return values**         |
 | ----------------------- | ------------------------------------------- | ------------------------- |
 | **count**               |                                             | `int`                     |
-| **get_all**             |                                             | [`entity`](#entity) array |
-| **get_all_by_name**     | `string` name                               | [`entity`](#entity) array |
-| **get_all_by_id**       | `int` id                                    | [`entity`](#entity) array |
-| **get_all_by_category** | `string` category                           | [`entity`](#entity) array |
-| **get_all_in_sphere**   | [`vector`](#vector) origin, `number` radius | [`entity`](#entity) array |
-| **get_nearest**         | [`vector`](#vector) origin                  | [`entity`](#entity) array |
-| **get_nearest_alive**   | [`vector`](#vector) origin                  | [`entity`](#entity) array |
+| **get_all**             |                                             | [`entity`](#level-entity) array |
+| **get_all_by_name**     | `string` name                               | [`entity`](#level-entity) array |
+| **get_all_by_id**       | `int` id                                    | [`entity`](#level-entity) array |
+| **get_all_by_category** | `string` category                           | [`entity`](#level-entity) array |
+| **get_all_in_sphere**   | [`vector`](#vector) origin, `number` radius | [`entity`](#level-entity) array |
+| **get_nearest**         | [`vector`](#vector) origin                  | [`entity`](#level-entity) array |
+| **get_nearest_alive**   | [`vector`](#vector) origin                  | [`entity`](#level-entity) array |
 
 ### Time
 
