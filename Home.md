@@ -1,4 +1,4 @@
-## Mod Version: `1.1.6`
+## Mod Version: `1.1.7`
 
 # Other Languages
 
@@ -26,6 +26,7 @@ Thanks to [kudan](https://twitter.com/kudan_b) for the japanese translation!
   - [Collider](#collider)
   - [Line Renderer (WIP)](#line-renderer--wip-)
   - [Player Info](#player-info)
+  - [Level Entity](#level-entity)
 - [Mod libraries](#mod-libraries)
   - [Rectangle](#rectangle-1)
   - [Graphical user interface](#graphical-user-interface)
@@ -40,6 +41,8 @@ Thanks to [kudan](https://twitter.com/kudan_b) for the japanese translation!
   - [Lines](#lines)
   - [Screen](#screen)
   - [Chat](#chat)
+  - [Level Entitites](#level-entities)
+  - [Time](#time)
 
 ## Introduction
 
@@ -262,7 +265,7 @@ Created by [machine](#machine) using `machine.get_machine_info(...)`.
 
 | **field**                                                       | **type**                                                                                                   |
 | --------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| **get_block_info** _(local machine only)_                       | _function_ (args: `string` ref_key, `int` index_of_all _(optional)_; returns [`block info`](#block-info)) |
+| **get_block_info** _(local machine only)_                       | _function_ (args: `string` ref*key, `int` index_of_all *(optional)\_; returns [`block info`](#block-info)) |
 | **get_block_info** _(both local and another player\`s machine)_ | _function_ (args: `int` build_index; returns [`block info`](#block-info))                                  |
 | **block_count**                                                 | _function_ (no args; returns `int`)                                                                        |
 | **cluster_count**                                               | _function_ (no args; returns `int`)                                                                        |
@@ -330,6 +333,24 @@ Created by [players](#players) library using `players.get(...)` and other.
 | **team**             | _function_ (no args; returns `id`)                            |
 | **get_machine_info** | _function_ (no args; returns [`machine info`](#machine-info)) |
 
+### Level Entity
+
+Created by [entities](#level-entities) library using `entities.get(...)` and other.
+
+| **field**        | **type**                                          |
+| ---------------- | ------------------------------------------------- |
+| **position**     | _function_ (no args; returns [`vector`](#vector)) |
+| **rotation**     | _function_ (no args; returns [`vector`](#vector)) |
+| **scale**        | _function_ (no args; returns [`vector`](#vector)) |
+| **velocity**     | _function_ (no args; returns [`vector`](#vector)) |
+| **is_destroyed** | _function_ (no args; returns `bool`)              |
+| **id**           | _function_ (no args; returns `int`)               |
+| **name**         | _function_ (no args; returns `string`)            |
+| **category**     | _function_ (no args; returns `string`)            |
+| **team**         | _function_ (no args; returns `int`)               |
+| **max_health**   | _function_ (no args; returns `number`)            |
+| **health**       | _function_ (no args; returns `number`)            |
+
 ## Mod libraries
 
 Warning! Every time when a function returns table it creates a **new** table, not returns a reference to a table. It means that you shouldn't create big tables such as [`block info`](#block-info) in `fixed_update` loop. Instead, create [`block info`](#block-info) at the top of script or in the `play` callback. However, it isn't necessery, just be careful.
@@ -350,10 +371,9 @@ Used by GUI library.
 
 Used by GUI library.
 
-| **function** | **arguments**                                                                                   | **return values**         |
-| ------------ | ----------------------------------------------------------------------------------------------- | ------------------------- |
-| **from_base64**      | `string` base64_image | `number` texture_ref |
-
+| **function**    | **arguments**         | **return values**    |
+| --------------- | --------------------- | -------------------- |
+| **from_base64** | `string` base64_image | `number` texture_ref |
 
 ### Graphical user interface
 
@@ -364,7 +384,7 @@ GUI library based on `UnityEngine.GUI` class except for some functions where arg
 | **function**                                | **arguments**                                                                                                       | **return values**         |
 | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | ------------------------- |
 | **world_to_screen_point**                   | [`vector`](#vector) world_position                                                                                  | [`vector`](#vector)       |
-| **draw_texture**                   		  | [`rectangle`](#rectangle) position, `number` texture_ref                                                             |                           |
+| **draw_texture**                            | [`rectangle`](#rectangle) position, `number` texture_ref                                                            |                           |
 | **label**                                   | [`rectangle`](#rectangle) position, `string` text                                                                   |                           |
 | **button**                                  | [`rectangle`](#rectangle) position, `string` text                                                                   | `boolean`                 |
 | **toggle**                                  | [`rectangle`](#rectangle) position, `boolean` value, `string` text                                                  | `boolean`                 |
@@ -455,9 +475,9 @@ Basic Quaternion library based on `UnityEngine.Quaternion`. See Unity Scripting 
 
 Machine library for key emulation, steering and sliders controlling, machine info.
 
-| **function**         | **arguments**     | **return values**                      |
-| -------------------- | ----------------- | -------------------------------------- |
-| **new_key_emulator** | `string` key_code | [`key emulator`](#key-emulator)                    |
+| **function**         | **arguments**     | **return values**                     |
+| -------------------- | ----------------- | ------------------------------------- |
+| **new_key_emulator** | `string` key_code | [`key emulator`](#key-emulator)       |
 | **get_refs_control** | `string` ref_key  | [`refs controller`](#refs-controller) |
 | **get_machine_info** |                   | [`machine info`](#machine-info)       |
 
@@ -553,5 +573,33 @@ Library for handling and writing chat messages.
 | **write_team**   | `string` text                                             |                   |
 | **write_global** | `string` text                                             |                   |
 | **clear**        |                                                           |                   |
+
+### Level Entities
+
+`entities`
+
+Library for getting information about level entities (works only with level editor and multiplayer).
+
+| **function**            | **arguments**                               | **return values**         |
+| ----------------------- | ------------------------------------------- | ------------------------- |
+| **count**               |                                             | `int`                     |
+| **get_all**             |                                             | [`entity`](#level-entity) array |
+| **get_all_by_name**     | `string` name                               | [`entity`](#level-entity) array |
+| **get_all_by_id**       | `int` id                                    | [`entity`](#level-entity) array |
+| **get_all_by_category** | `string` category                           | [`entity`](#level-entity) array |
+| **get_all_in_sphere**   | [`vector`](#vector) origin, `number` radius | [`entity`](#level-entity) array |
+| **get_nearest**         | [`vector`](#vector) origin                  | [`entity`](#level-entity) array |
+| **get_nearest_alive**   | [`vector`](#vector) origin                  | [`entity`](#level-entity) array |
+
+### Time
+
+`time`
+
+| **function**         | **arguments** | **return values** |
+| -------------------- | ------------- | ----------------- |
+| **time**             |               | `number`          |
+| **delta_time**       |               | `number`          |
+| **fixed_delta_time** |               | `number`          |
+| **time_scale**       |               | `number`          |
 
 Thanks for reading!
