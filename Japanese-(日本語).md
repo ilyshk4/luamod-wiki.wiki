@@ -228,7 +228,7 @@ Created by [machine](#machine) library using `machine.new_key_emulator(...)`.
 
 リファレンスコントローラー
 
-Created by [machine](#machine) library using `machine.new_refs_control(...)`.
+Created by [machine](#machine) library using `machine.get_refs_control(...)`.
 
 | **field**        | **type**                                                       |
 | ---------------- | -------------------------------------------------------------- |
