@@ -1,3 +1,4 @@
+
 ## Mod Version: `1.1.7`
 
 # Other Languages
@@ -28,6 +29,7 @@ Thanks to [kudan](https://twitter.com/kudan_b) for the japanese translation!
   - [Player Info](#player-info)
   - [Level Entity](#level-entity)
 - [Mod libraries](#mod-libraries)
+  - [Math](#math)
   - [Rectangle](#rectangle-1)
   - [Graphical user interface](#graphical-user-interface)
   - [Texture](#texture)
@@ -265,7 +267,7 @@ Created by [machine](#machine) using `machine.get_machine_info(...)`.
 
 | **field**                                                       | **type**                                                                                                   |
 | --------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| **get_block_info** _(local machine only)_                       | _function_ (args: `string` ref*key, `int` index_of_all *(optional)\_; returns [`block info`](#block-info)) |
+| **get_block_info** _(local machine only)_                       | _function_ (args: `string` ref_key, `int` index_of_all *(optional)*; returns [`block info`](#block-info)) |
 | **get_block_info** _(both local and another player\`s machine)_ | _function_ (args: `int` build_index; returns [`block info`](#block-info))                                  |
 | **block_count**                                                 | _function_ (no args; returns `int`)                                                                        |
 | **cluster_count**                                               | _function_ (no args; returns `int`)                                                                        |
@@ -354,6 +356,65 @@ Created by [entities](#level-entities) library using `entities.get(...)` and oth
 ## Mod libraries
 
 Warning! Every time when a function returns table it creates a **new** table, not returns a reference to a table. It means that you shouldn't create big tables such as [`block info`](#block-info) in `fixed_update` loop. Instead, create [`block info`](#block-info) at the top of script or in the `play` callback. However, it isn't necessery, just be careful.
+
+### Math
+
+`math`
+
+Math library.
+
+| **function** | **arguments**                                                                                   | **return values**         |
+| ------------ | ----------------------------------------------------------------------------------------------- | ------------------------- |
+| **abs**      | `number`  x | `number` |
+| **acos**      | `number`  x | `number` |
+| **asin**      | `number`  x | `number` |
+| **atan2**      | `number`  y, `number`  x | `number` |
+| **atan**      | `number`  x | `number` |
+| **ceil**      | `number`  x | `number` |
+| **cosh**      | `number`  x | `number` |
+| **cos**      | `number`  x | `number` |
+| **deg**      | `number`  x | `number` |
+| **exp**      | `number`  x | `number` |
+| **floor**      | `number`  x | `number` |
+| **fmod**      | `number`  x, `number`  y | `number`,  |
+| **frexp**      | `number`  x | `number`, `number` |
+| **ldexp**      | `number`  x, `number`  y | `number` |
+| **log10**      | `number`  x | `number` |
+| **log**      | `number`  x, `number` base _(optional)_ | `number` |
+| **max**      | _multiple `number` arguments_ | `number` |
+| **min**      | _multiple `number` arguments_ | `number` |
+| **modf**      | `number`  x | `number`, `number` |
+| **pow**      | `number`  x, `number`  y | `number` |
+| **rad**      | `number`  x | `number` |
+| **random**      | | `number` |
+| **random**      | `number`  upper | `number`|
+| **random**      | `number`  lower, `number`  upper | `number`|
+| **randomseed**      | `number`  seed | `void` |
+| **sinh**      | `number`  x | `void` |
+| **sin**      | `number`  x | `number` |
+| **sqrt**      | `number`  x | `number` |
+| **tanh**      | `number`  x | `number` |
+| **tan**      | `number`  x | `number` |
+| **lerp**      | `number`  a, `number`  b, `number`  t | `number` |
+| **inverse_lerp**      | `number`  a, `number`  b, `number`  t | `number` |
+| **lerp_unclamped**      | `number`  a, `number`  b, `number`  t | `number` |
+| **lerp_angle**      | `number`  a, `number`  b, `number`  t | `number` |
+| **clamp**      | `number`  a, `number`  min, `number` max | `number` |
+| **clamp01**      | `number`  a | `number` |
+| **approximately**      | `number`  a, `number`  b | `bool` |
+| **round**      | `number`  x | `number` |
+| **closest_power_of_two**      | `number`  x | `number` |
+| **delta_angle**      | `number`  a, `number`  b | `number` |
+| **gamma**      | `number`  value, `number`  absmax, `number` gamma | `number` |
+| **gamma_to_linear_space** | `number`  x | `number` |
+| **linear_to_gamma_space** | `number`  x | `number` |
+| **move_towards**      | `number` current, `number`  target, `number`  max_delta | `number` |
+| **is_power_of_two**      | `number`  x | `bool` |
+| **perlin_noise** | `number`  x, `number`  y | `number` |
+| **ping_pong** | `number`  t, `number`  length | `number` |
+| **repeat** | `number`  t, `number`  length | `number` |
+| **sign**      | `number`  x | `number` |
+| **smoothstep**      | `number`  from, `number`  to, `number`  t | `number` |
 
 ### Rectangle
 
