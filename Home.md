@@ -1,5 +1,5 @@
 
-## Mod Version: `1.1.7`
+## Mod Version: `1.1.8`
 
 # Other Languages
 
