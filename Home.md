@@ -552,6 +552,7 @@ Library for handling direct input from keyboard, mouse, joysticks and other. See
 | --------------------------- | ------------------ | ------------------- |
 | **mouse_screen_position**   |                    | [`vector`](#vector) |
 | **mouse_raycast_hit_point** |                    | [`vector`](#vector) |
+| **mouse_raycast_hit**        || [`raycast hit`](#raycast-hit) |
 | **get_axis**                | `string` axis      | `number`            |
 | **get_axis_raw**            | `string` axis      | `number`            |
 | **get_key**                 | `string` key_code  | `boolean`           |
@@ -561,7 +562,8 @@ Library for handling direct input from keyboard, mouse, joysticks and other. See
 | **get_mouse_button_up**     | `int` mouse_button | `boolean`           |
 | **any_key**                 |                    | `boolean`           |
 | **any_key_down**            |                    | `boolean`           |
-
+| **mouse_scroll_delta**            |                    | [`vector`](#vector)           |
+| **main_camera_position**            |                    | [`vector`](#vector)           |
 ### Cursor
 
 `cursor`
