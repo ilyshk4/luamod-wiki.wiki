@@ -1,5 +1,6 @@
 
-## Mod Version: `1.1.8`
+
+## Mod Version: `1.1.9`
 
 # Other Languages
 
@@ -26,6 +27,7 @@ Thanks to [kudan](https://twitter.com/kudan_b) for the japanese translation!
   - [Raycast Hit](#raycast-hit)
   - [Collider](#collider)
   - [Line Renderer (WIP)](#line-renderer--wip-)
+  - [Shape](#shape)
   - [Player Info](#player-info)
   - [Level Entity](#level-entity)
 - [Mod libraries](#mod-libraries)
@@ -41,6 +43,7 @@ Thanks to [kudan](https://twitter.com/kudan_b) for the japanese translation!
   - [Physics](#physics)
   - [Players](#players)
   - [Lines](#lines)
+  - [Shapes](#shapes)
   - [Screen](#screen)
   - [Chat](#chat)
   - [Level Entitites](#level-entities)
@@ -319,6 +322,17 @@ Created by [lines](#lines) library using `lines.new_line_renderer()`.
 | **set_width**  | _function_ (`number` start_size, `number` end_size; `void`)             |
 | **set_color**  | _function_ ([`vector`](#vector) color; `void`)                          |
 
+### Shape
+
+Created by [shapes](#shapes) library using `shapes.new_...()`.
+
+| **field**      | **type**                                                                |
+| -------------- | ----------------------------------------------------------------------- |
+| **set_position** | _function_ ([`vector`](#vector) position; `void`) |
+| **set_rotation** | _function_ ([`quaternion`](#quaternion) rotation; `void`) |
+| **set_scale** | _function_ ([`vector`](#vector) scale; `void`) |
+| **set_color** | _function_ ([`vector`](#vector) color; `void`) |
+
 ### Player Info
 
 Created by [players](#players) library using `players.get(...)` and other.
@@ -446,6 +460,9 @@ GUI library based on `UnityEngine.GUI` class except for some functions where arg
 | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | ------------------------- |
 | **world_to_screen_point**                   | [`vector`](#vector) world_position                                                                                  | [`vector`](#vector)       |
 | **draw_texture**                            | [`rectangle`](#rectangle) position, `number` texture_ref                                                            |                           |
+| **rotate_around_point**                            | `number` angle, [`vector`](#vector) point                                                            |                           |
+| **scale_around_point**                            | [`vector`](#vector) scale, [`vector`](#vector) point                                                            |                           |
+| **draw_texture**                            | [`rectangle`](#rectangle) position, `number` texture_ref                                                            |                           |
 | **label**                                   | [`rectangle`](#rectangle) position, `string` text                                                                   |                           |
 | **button**                                  | [`rectangle`](#rectangle) position, `string` text                                                                   | `boolean`                 |
 | **toggle**                                  | [`rectangle`](#rectangle) position, `boolean` value, `string` text                                                  | `boolean`                 |
@@ -513,6 +530,8 @@ Basic Vector4 library based on `UnityEngine.Vector4`. See Unity Scripting API ab
 Basic Quaternion library based on `UnityEngine.Quaternion`. See Unity Scripting API about Quaternion in [Useful Links](#useful-links).
 | **function** | **arguments** | **return values** |
 | ---------------------- | -------------------------------------------------------------------------------------------------- | --------------------------- |
+| **new** | `number` w _(optional)_, `number` y _(optional)_, `number` z _(optional)_| [`quaternion`](#quaternion) |
+| **new** | [`vector`](#vector) vector | [`quaternion`](#quaternion) |
 | **euler** | `number` w _(optional)_, `number` y _(optional)_, `number` z _(optional)_| [`quaternion`](#quaternion) |
 | **euler** | [`vector`](#vector) vector | [`quaternion`](#quaternion) |
 | **angle** | [`quaternion`](#quaternion) a, [`quaternion`](#quaternion) b | `number` |
@@ -583,7 +602,16 @@ Library for obtaining information using physics. See Unity Scripting API about P
 | **function**       | **arguments**                                             | **return values**             |
 | ------------------ | --------------------------------------------------------- | ----------------------------- |
 | **raycast**        | [`vector`](#vector) origin, [`vector`](#vector) direction | [`raycast hit`](#raycast-hit) |
-| **overlap_sphere** | [`vector`](#vector) origin, `number` radius               | [`collider`](#collider) array |
+| **overlap_sphere** | [`vector`](#vector) origin, `number` radius, `int` layer_mask _(optional)_               | [`collider`](#collider) array |
+| **overlap_box** | [`vector`](#vector) center, [`vector`](#vector) half_extents, [`quaternion`](#quaternion) rotation _(optional)_, `int` layer_mask _(optional)_              | [`collider`](#collider) array |
+| **overlap_capsule** | [`vector`](#vector) point0, [`vector`](#vector) point1, `number` radius, `int` layer_mask _(optional)_               | [`collider`](#collider) array |
+| **check_sphere** | [`vector`](#vector) origin, `number` radius, `int` layer_mask _(optional)_               | `bool` |
+| **check_box** | [`vector`](#vector) center, [`vector`](#vector) half_extents, [`quaternion`](#quaternion) rotation _(optional)_, `int` layer_mask _(optional)_              | `bool`|
+| **check_capsule** | [`vector`](#vector) point0, [`vector`](#vector) point1, `number` radius, `int` layer_mask _(optional)_               | `bool` |
+| **sphere_cast** | [`vector`](#vector) origin, [`vector`](#vector) direction, `number` radius, `number` max_distance, `int` layer_mask _(optional)_               | `bool` |
+| **box_cast** | [`vector`](#vector) center, [`vector`](#vector) half_extents, [`vector`](#vector) direction, `number` max_distance, [`quaternion`](#quaternion) rotation _(optional)_, `int` layer_mask _(optional)_              | `bool`|
+| **capsule_cast** | [`vector`](#vector) point0, [`vector`](#vector) point1, `number` radius, [`vector`](#vector) direction, `number` max_distance, `int` layer_mask _(optional)_               | `bool` |
+| **line_cast** | [`vector`](#vector) stard, [`vector`](#vector) end, `int` layer_mask _(optional)_               | `bool` |
 | **gravity**        |                                                           | [`vector`](#vector)           |
 
 ### Players
@@ -608,6 +636,21 @@ Library for drawing 3D debug lines (only for local client).
 | **function**          | **arguments** | **return values**                     |
 | --------------------- | ------------- | ------------------------------------- |
 | **new_line_renderer** |               | [`line renderer`](#line-renderer-wip) |
+
+### Shapes
+
+`shapes`
+
+Library for drawing 3D debug shapes (only local client).
+
+| **function**          | **arguments** | **return values**                     |
+| --------------------- | ------------- | ------------------------------------- |
+| **new_sphere** | [`vector`](#vector) position, [`quaternion`](#quaternion) rotation, [`vector`](#vector) scale, [`vector`](#vector) color,  | [`shape`](#shape) |
+| **new_capsule** | [`vector`](#vector) position, [`quaternion`](#quaternion) rotation, [`vector`](#vector) scale, [`vector`](#vector) color,  | [`shape`](#shape) |
+| **new_cylinder** | [`vector`](#vector) position, [`quaternion`](#quaternion) rotation, [`vector`](#vector) scale, [`vector`](#vector) color,  | [`shape`](#shape) |
+| **new_cube** | [`vector`](#vector) position, [`quaternion`](#quaternion) rotation, [`vector`](#vector) scale, [`vector`](#vector) color,  | [`shape`](#shape) |
+| **new_plane** | [`vector`](#vector) position, [`quaternion`](#quaternion) rotation, [`vector`](#vector) scale, [`vector`](#vector) color,  | [`shape`](#shape) |
+| **new_quad** | [`vector`](#vector) position, [`quaternion`](#quaternion) rotation, [`vector`](#vector) scale, [`vector`](#vector) color,  | [`shape`](#shape) |
 
 ### Screen
 
