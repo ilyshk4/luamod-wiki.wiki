@@ -17,6 +17,7 @@ Thanks to [kudan](https://twitter.com/kudan_b) for the japanese translation!
 - [Useful Links](#useful-links)
 - [What exactly does mod do?](#what-exactly-does-mod-do-)
 - [Quick Summary of the Mod](#quick-summary-of-the-mod)
+- [Module System](#module-system)
 - [Lua Tables](#lua-tables)
   - [Rectangle](#rectangle)
   - [Vector](#vector)
