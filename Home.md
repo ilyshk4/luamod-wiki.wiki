@@ -1,6 +1,7 @@
 
 
-## Mod Version: `1.1.9`
+
+## Mod Version: `1.2.0`
 
 # Other Languages
 
@@ -169,7 +170,7 @@ end
 chat.add_listener(on_chat)
 ```
 
-Write your own chat messages with rich text without any nickname prefix.
+- Write your own chat messages with rich text without any nickname prefix.
 
 ```lua
 chat.set_visible(true)
@@ -178,8 +179,28 @@ chat.write_local('<color=\"red\">Only you can see this!</color>')
 chat.write_team('<color=\"red\">Only your team can see this!</color>')
 chat.write_global('<color=\"green\">Hello, everyone!</color>')
 ```
-
 - I`ll be very happy to add new suggested features!
+
+## Module System
+
+In general module system allows you to use same script to control different parts of the machine separately.
+### Example
+You can build one rocket and write one script, copy it many times and create new module with `rocket.lua` script attached for each rocket.
+Also you can find example machine at the workshop page of the mod.
+
+### Usage
+1. Enable advanced building mode in setting tab at top right corner while in building mode.
+2. Open Lua Scripting window by pressing `Ctrl`+`L`
+3. Open LuaRoot folder by pressing `Open LuaRoot folder`
+4. Make a copy of your `main.lua` script and rename it if you want to.
+5. Press `Modules` button to open Modules window.
+6. Press `New` to create a new module.
+7. Set name you want and enter script file name of script that that you created earlier.
+8. Select translate blocks tool.
+9. Press `Set blocks` near your module.
+10. Now using selection (press left mouse button and drag) select all blocks that only be accessible in your module's script. 
+_Other scripts cant reach these blocks even if they have same reference keys. You can check what blocks are under control of the module by pressing `Select` with translate blocks tool. Notice: starting block can be reached only by build index. So it cannot be selected._
+
 
 ## Lua Tables
 
