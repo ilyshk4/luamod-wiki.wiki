@@ -9,7 +9,7 @@
 - [この Mod でできること](#--mod------)
 - [この Mod の概要](#--mod---)
 - [Lua のテーブル](#lua-----)
-- [Module System](#module-system)
+- [モジュールシステム](#module-system)
   - [Rectangle](#rectangle)
   - [Vector](#vector)
   - [Quaternion](#quaternion)
@@ -174,25 +174,24 @@ chat.write_global('<color=\"green\">Hello, everyone!</color>')
 
 - 新しい機能もドシドシ募集中！
 
-## Module System
+## モジュールシステム
 
-In general module system allows you to use same script to control different parts of the machine separately.
-### Example
-You can build one rocket and write one script, copy it many times and create new module with `rocket.lua` script attached for each rocket.
-Also you can find example machine at the workshop page of the mod.
-
+通常のモジュールシステムでは、同じスクリプトを使い、マシンの異なるパーツを別々に制御することができる。
+### 例
+あるロケットにスクリプトを書き、これを何度もコピーし、他の多数のロケットに`rocket.lua`スクリプトをアタッチした新しいモジュールを作ることができる。
+[サンプルマシン](<https://steamcommunity.com/sharedfiles/filedetails/?id=2558577515>)
 ### Usage
-1. Enable advanced building mode in setting tab at top right corner while in building mode.
-2. Open Lua Scripting window by pressing `Ctrl`+`L`
-3. Open LuaRoot folder by pressing `Open LuaRoot folder`
-4. Make a copy of your `main.lua` script and rename it if you want to.
-5. Press `Modules` button to open Modules window.
-6. Press `New` to create a new module.
-7. Set name you want and enter script file name of script that that you created earlier.
-8. Select translate blocks tool.
-9. Press `Set blocks` near your module.
-10. Now using selection (press left mouse button and drag) select all blocks that only be accessible in your module's script. 
-_Other scripts cant reach these blocks even if they have same reference keys. You can check what blocks are under control of the module by pressing `Select` with translate blocks tool. Notice: starting block can be reached only by build index. So it cannot be selected._
+1. アドバンスビルドをONにする。
+2. `Ctrl`+`L`でLuaScriptingウィンドウを開く。
+3. `Open LuaRoot folder`ボタンでLuaRootフォルダを開く。
+4. `main.lua`スクリプトのコピーを作成し、必要に応じて名前を変更する。
+5. `Modules`ボタンを押し、Modulesウィンドウを開く。
+6. `New`を押して新しいモジュールを作成する。
+7. 任意の名前を設定し、先に作成したスクリプトのファイル名を入力する。
+8. 移動ツールを選択する。
+9. Modulesウィンドウの`Set blocks`を押す。
+10. 選択ツールを使い、モジュールのスクリプトでアクセスしたいブロックをすべて選ぶ。
+_他のスクリプトは同じ参照キーを持っていてもブロックにはアクセスできない。どのブロックがモジュールの制御化にあるのかは、移動ツールをONにした状態で`Select`を押すと確認できる。※注:スターティングブロックはビルトインデックスのみによって参照できるため、Modulesシステムで選択することはできない。_
 
 ## Lua のテーブル
 
