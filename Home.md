@@ -187,7 +187,7 @@ chat.write_global('<color=\"green\">Hello, everyone!</color>')
 In general module system allows you to use same script to control different parts of the machine separately.
 ### Example
 You can build one rocket and write one script, copy it many times and create new module with `rocket.lua` script attached for each rocket.
-Also you can find example machine at the workshop page of the mod.
+Also you can find [example machine](<https://steamcommunity.com/sharedfiles/filedetails/?id=2558577515>) at the workshop page of the mod.
 
 ### Usage
 1. Enable advanced building mode in setting tab at top right corner while in building mode.
