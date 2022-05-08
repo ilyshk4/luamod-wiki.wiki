@@ -552,7 +552,7 @@ Basic Vector4 library based on `UnityEngine.Vector4`. See Unity Scripting API ab
 Basic Quaternion library based on `UnityEngine.Quaternion`. See Unity Scripting API about Quaternion in [Useful Links](#useful-links).
 | **function** | **arguments** | **return values** |
 | ---------------------- | -------------------------------------------------------------------------------------------------- | --------------------------- |
-| **new** | `number` w _(optional)_, `number` y _(optional)_, `number` z _(optional)_| [`quaternion`](#quaternion) |
+| **new** | `number` x _(optional)_, `number` y _(optional)_, `number` z _(optional)_, `number` w _(optional)_| [`quaternion`](#quaternion) |
 | **new** | [`vector`](#vector) vector | [`quaternion`](#quaternion) |
 | **euler** | `number` w _(optional)_, `number` y _(optional)_, `number` z _(optional)_| [`quaternion`](#quaternion) |
 | **euler** | [`vector`](#vector) vector | [`quaternion`](#quaternion) |
