@@ -561,9 +561,9 @@ Basic Quaternion library based on `UnityEngine.Quaternion`. See Unity Scripting 
 
 | **function**           | **arguments**                                                                                | **return values**           |
 | ---------------------- | -------------------------------------------------------------------------------------------- | --------------------------- |
-| **new** | `number` w _(optional)_, `number` y _(optional)_, `number` z _(optional)_| [`quaternion`](#quaternion) |
+| **new** | `number` x _(optional)_, `number` y _(optional)_, `number` z _(optional)_, `number` w _(optional)_| [`quaternion`](#quaternion) |
 | **new** | [`vector`](#vector) vector | [`quaternion`](#quaternion) |
-| **euler**              | `number` w _(optional)_, `number` y _(optional)_, `number` z _(optional)_                    | [`quaternion`](#quaternion) |
+| **euler**              | `number` x _(optional)_, `number` y _(optional)_, `number` z _(optional)_                    | [`quaternion`](#quaternion) |
 | **euler**              | [`vector`](#vector) vector                                                                   | [`quaternion`](#quaternion) |
 | **angle**              | [`quaternion`](#quaternion) a, [`quaternion`](#quaternion) b                                 | `number`                    |
 | **angle_axis**         | `number` angle, [`vector`](#vector) axis                                                     | [`quaternion`](#quaternion) |
